@@ -16,6 +16,8 @@ assets/img/           Logo y foto
 
 - **Textos, precios o preguntas frecuentes:** `index.html`.
 - **Colores de marca:** variables al inicio de `assets/css/styles.css` (`--blue` es el azul del logo, `#0034D3`).
+- **Paleta de tarjetas:** `--pink`, `--red`, `--mustard`, `--teal`, `--lavender` en las mismas variables.
+- **Doodles (personajes de línea):** definidos una vez al inicio de `index.html` (`<symbol id="ch-…">`) y reutilizados con `<use href="#ch-…">`. Sus colores se cambian con `--head` y `--line` en el CSS.
 - **Horarios disponibles:** `SCHEDULE` al inicio de `assets/js/main.js`.
 - **Email que recibe las reservas:** `TUTOR_EMAIL` en `assets/js/main.js` (se envía con formsubmit.co).
 

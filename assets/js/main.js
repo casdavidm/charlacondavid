@@ -5,8 +5,8 @@
 // Where booking requests are sent (via formsubmit.co)
 const TUTOR_EMAIL = 'casdavid@gmail.com';
 
-// How many upcoming days to offer in the calendar
-const DAYS_AHEAD = 14;
+// How many months ahead people can book (0 = only the current month)
+const MONTHS_AHEAD = 2;
 
 // Weekdays: after 4 PM · Weekends: from 10 AM (Toronto time)
 const SCHEDULE = {
@@ -40,47 +40,67 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(fals
 const fmtDay = d => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 const isWeekend = d => d.getDay() === 0 || d.getDay() === 6;
 
-function upcomingDays() {
-  const days = [];
-  const start = new Date();
-  start.setHours(0, 0, 0, 0);
-  for (let i = 1; i <= DAYS_AHEAD; i++) {
-    const d = new Date(start);
-    d.setDate(start.getDate() + i);
-    days.push(d);
-  }
-  return days;
+// First bookable day is tomorrow
+function firstBookableDay() {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + 1);
+  return d;
+}
+
+const firstMonth = (() => { const d = firstBookableDay(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+let viewMonth = new Date(firstMonth);
+
+function monthOffset(d) {
+  return (d.getFullYear() - firstMonth.getFullYear()) * 12 + d.getMonth() - firstMonth.getMonth();
 }
 
 function renderCalendar() {
   const grid = $('#cal-grid');
-  const days = upcomingDays();
+  const year = viewMonth.getFullYear();
+  const month = viewMonth.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const minDay = firstBookableDay();
 
-  // Month label (handles ranges like "December 2026 – January 2027")
-  const first = days[0], last = days[days.length - 1];
-  const m = d => d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-  $('#cal-month').textContent = m(first) === m(last) ? m(first) : `${m(first)} – ${m(last)}`;
+  $('#cal-month').textContent = viewMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  $('#cal-prev').disabled = monthOffset(viewMonth) <= 0;
+  $('#cal-next').disabled = monthOffset(viewMonth) >= MONTHS_AHEAD;
 
-  // Pad so the first day lands under the right weekday (Monday first)
-  const offset = (first.getDay() + 6) % 7;
+  // Pad so the 1st lands under the right weekday (Monday first)
+  const offset = (new Date(year, month, 1).getDay() + 6) % 7;
   const cells = [];
   for (let i = 0; i < offset; i++) cells.push('<span class="cal-day is-empty" aria-hidden="true"></span>');
 
-  days.forEach((d, i) => {
+  const days = [];
+  for (let n = 1; n <= daysInMonth; n++) {
+    const d = new Date(year, month, n);
+    const past = d < minDay;
+    days.push(d);
+    const label = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + (past ? ', not available' : '');
     cells.push(
-      `<button type="button" class="cal-day${isWeekend(d) ? ' is-weekend' : ''}" data-index="${i}"
-        aria-pressed="false" aria-label="${d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}">${d.getDate()}</button>`
+      `<button type="button" class="cal-day${isWeekend(d) ? ' is-weekend' : ''}" data-index="${n - 1}"
+        aria-pressed="false"${past ? ' disabled' : ''} aria-label="${label}">${n}</button>`
     );
-  });
+  }
   grid.innerHTML = cells.join('');
 
-  $$('.cal-day[data-index]', grid).forEach(btn => {
+  $$('.cal-day[data-index]:not([disabled])', grid).forEach(btn => {
     btn.addEventListener('click', () => selectDate(days[+btn.dataset.index], btn));
   });
 
-  // Default: first available day
-  selectDate(days[0], $('.cal-day[data-index="0"]', grid));
+  // Keep the chosen day if it's in this month, otherwise pick the first open day
+  const keep = state.date && state.date.getMonth() === month &&
+    state.date.getFullYear() === year && state.date >= minDay;
+  const target = keep ? state.date : days.find(d => d >= minDay);
+  selectDate(target, $(`.cal-day[data-index="${target.getDate() - 1}"]`, grid));
 }
+
+function changeMonth(step) {
+  viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + step, 1);
+  renderCalendar();
+}
+$('#cal-prev').addEventListener('click', () => changeMonth(-1));
+$('#cal-next').addEventListener('click', () => changeMonth(1));
 
 function selectDate(date, btn) {
   state.date = date;

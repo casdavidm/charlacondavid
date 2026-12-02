@@ -22,6 +22,108 @@
 </head>
 <body>
 
+  <!-- ============ DOODLE CHARACTERS ============
+       Line drawings reused across the page with <use href="#ch-…">.
+       Colours come from CSS variables on the <svg class="ch">:
+       --head (the face outline) and --line (hair, eyes, smile). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Curly hair, eyes closed, smiling -->
+      <symbol id="ch-curls" viewBox="0 0 200 200">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M46 134C32 98 44 58 88 56c-6-20 14-32 30-22 14 9 6 30-10 26-14-4-6-28 14-30 34-4 54 24 50 62-2 16-8 28-16 34"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--head)" d="M62 112a38 38 0 0 1 76 0v38a30 30 0 0 1-30 30h-16a30 30 0 0 1-30-30z"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M80 130q8 7 16 0M104 130q8 7 16 0M90 154q10 9 20 0"/>
+      </symbol>
+
+      <!-- Cloud hair, dot eyes -->
+      <symbol id="ch-cloud" viewBox="0 0 200 200">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M44 152a20 20 0 0 1-4-38a22 22 0 0 1 16-40a24 24 0 0 1 44-22a24 24 0 0 1 44 22a22 22 0 0 1 16 40a20 20 0 0 1-4 38"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--head)" d="M68 122a32 32 0 0 1 64 0v24a32 32 0 0 1-64 0z"/>
+        <circle style="fill:var(--line);stroke:none" cx="88" cy="132" r="4.5"/>
+        <circle style="fill:var(--line);stroke:none" cx="112" cy="132" r="4.5"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M92 154q8 6 16 0"/>
+      </symbol>
+
+      <!-- Speech bubble from the logo, with a face -->
+      <symbol id="ch-bubble" viewBox="0 0 200 200">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--head)" d="M28 72c0-24 14-34 38-34h70c24 0 36 12 36 36v48c0 22-12 32-34 32h-38l-26 30 4-30H64c-26 0-36-12-36-34z"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M70 92q9-9 18 0M112 92q9-9 18 0M84 118q16 14 32 0"/>
+      </symbol>
+
+      <!-- Coffee cup with steam -->
+      <symbol id="ch-cup" viewBox="0 0 200 200">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M86 72c-12-14 12-20 0-38M114 72c-12-14 12-20 0-38"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--head)" d="M46 90h108v40c0 30-22 46-54 46s-54-16-54-46z"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--head)" d="M154 104c26-6 32 38 0 38M30 188h140"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M74 120q9 8 18 0M108 120q9 8 18 0M90 146q10 9 20 0"/>
+      </symbol>
+
+      <!-- Laptop with a face on the screen -->
+      <symbol id="ch-laptop" viewBox="0 0 200 200">
+        <rect vector-effect="non-scaling-stroke" style="stroke:var(--head)" x="40" y="50" width="120" height="90" rx="12"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--head)" d="M22 158h156l-10 20H32z"/>
+        <circle style="fill:var(--line);stroke:none" cx="84" cy="88" r="4.5"/>
+        <circle style="fill:var(--line);stroke:none" cx="116" cy="88" r="4.5"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M84 108q16 16 32 0"/>
+      </symbol>
+
+      <!-- Loose curls (hair only), for framing -->
+      <symbol id="ch-loops" viewBox="0 0 200 120">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M8 110C2 60 40 20 84 30c-4-20 18-30 32-18 12 11 0 30-14 24-14-6-2-30 20-30 38 0 66 30 70 74"/>
+      </symbol>
+
+      <!-- ===== Background doodles ===== -->
+      <!-- Sparkle -->
+      <symbol id="dd-sparkle" viewBox="0 0 100 100">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M50 8c4 30 12 38 42 42-30 4-38 12-42 42-4-30-12-38-42-42 30-4 38-12 42-42z"/>
+      </symbol>
+      <!-- Squiggle -->
+      <symbol id="dd-squiggle" viewBox="0 0 120 60">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M4 40C16 8 28 8 36 32s22 26 30 2 22-26 30-2 16 22 20 8"/>
+      </symbol>
+      <!-- Heart -->
+      <symbol id="dd-heart" viewBox="0 0 100 100">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M50 84C22 64 10 48 14 32c4-16 26-20 36-2 10-18 32-14 36 2 4 16-8 32-36 52z"/>
+      </symbol>
+      <!-- Paper plane with a looping trail -->
+      <symbol id="dd-plane" viewBox="0 0 180 110">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M172 10L66 44l34 12zM172 10l-60 72-12-26M100 56l-8 20"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line);stroke-dasharray:2 9" d="M60 60C40 70 18 66 20 52c2-14 22-10 20 6-2 18-20 34-36 44"/>
+      </symbol>
+      <!-- Sun with a sleepy face -->
+      <symbol id="dd-sun" viewBox="0 0 140 140">
+        <circle vector-effect="non-scaling-stroke" style="stroke:var(--line)" cx="70" cy="70" r="30"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M70 10v16M70 114v16M10 70h16M114 70h16M28 28l11 11M101 101l11 11M28 112l11-11M101 39l11-11"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M56 66q5 5 10 0M74 66q5 5 10 0M62 80q8 7 16 0"/>
+      </symbol>
+      <!-- Potted plant with a face -->
+      <symbol id="dd-plant" viewBox="0 0 120 150">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M60 84V58M60 84C56 60 38 40 20 44c2 22 22 34 40 40M60 70c4-26 22-44 42-40-2 24-22 36-42 40"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M34 84h52l-7 56H41z"/>
+        <circle style="fill:var(--line);stroke:none" cx="52" cy="104" r="3.5"/>
+        <circle style="fill:var(--line);stroke:none" cx="68" cy="104" r="3.5"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M54 116q6 6 12 0"/>
+      </symbol>
+      <!-- Open notebook -->
+      <symbol id="dd-notebook" viewBox="0 0 120 100">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M60 22C46 12 26 12 10 16v66c16-4 36-4 50 6 14-10 34-10 50-6V16c-16-4-36-4-50 6zM60 22v66"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M22 34h26M22 46h26M22 58h18M72 34h26M72 46h20"/>
+      </symbol>
+      <!-- Map pin with a face -->
+      <symbol id="dd-pin" viewBox="0 0 100 130">
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M50 122C28 92 16 72 16 52a34 34 0 0 1 68 0c0 20-12 40-34 70z"/>
+        <circle style="fill:var(--line);stroke:none" cx="40" cy="48" r="3.5"/>
+        <circle style="fill:var(--line);stroke:none" cx="60" cy="48" r="3.5"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M42 62q8 7 16 0"/>
+      </symbol>
+      <!-- Spanish opening question mark -->
+      <symbol id="dd-question" viewBox="0 0 80 120">
+        <circle style="fill:var(--line);stroke:none" cx="40" cy="14" r="5"/>
+        <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M40 32v14c0 12-24 16-24 36 0 16 12 26 26 26 12 0 22-8 24-18"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ============ HEADER ============ -->
@@ -54,120 +156,125 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
       <div class="container hero-grid">
+        <div class="deco" aria-hidden="true">
+          <svg class="ch dd" viewBox="0 0 100 100" style="top:-24px;left:40%;width:46px"><use href="#dd-sparkle"/></svg>
+          <svg class="ch dd" viewBox="0 0 180 110" style="top:-64px;left:51%;width:150px;transform:rotate(-6deg)"><use href="#dd-plane"/></svg>
+          <svg class="ch dd" viewBox="0 0 120 60" style="bottom:-78px;left:36%;width:96px"><use href="#dd-squiggle"/></svg>
+          <svg class="ch dd" viewBox="0 0 100 100" style="bottom:-60px;right:2%;width:30px"><use href="#dd-sparkle"/></svg>
+        </div>
         <div class="hero-copy">
-          <p class="hero-where">Online, or in person in Toronto</p>
           <h1 class="hero-title">
             <span class="hero-title-main">Speak Spanish</span>
             <span class="hero-title-script">naturally, con David</span>
           </h1>
           <p class="hero-lede">
-            1-on-1 Spanish for creatives, travelers and busy professionals. We skip the grammar drills and spend the hour talking, with clear visual notes so it sticks.
+            1-on-1 Spanish for creatives, travelers and busy professionals, online or in person in Toronto. We skip the grammar drills and spend the hour talking, with clear visual notes so it sticks.
           </p>
           <div class="hero-ctas">
-            <a href="#booking" class="btn btn-primary btn-lg">Book a free 15-min intro</a>
-            <a href="#formats" class="btn btn-ghost btn-lg">See how sessions work</a>
+            <a href="#booking" class="btn btn-white btn-lg">Book a free 15-min intro</a>
+            <a href="#formats" class="btn btn-ghost btn-ghost-white btn-lg">See how sessions work</a>
           </div>
           <p class="hero-proof"><strong>40+ learners</strong> in Toronto, NYC, London and beyond</p>
         </div>
 
-        <!-- The signature moment: a lesson as a conversation -->
-        <div class="chat" aria-label="Example of a conversation during a lesson">
-          <div class="msg msg-david" style="--i:0">
-            <img class="msg-avatar" src="assets/img/david.jpg" alt="" width="44" height="44" />
-            <p class="bubble">¡Hola! ¿Qué tal tu fin de semana?</p>
+        <!-- Signature: a little stack of business cards, each one a line of a lesson -->
+        <div class="card-stack" aria-label="A lesson, one line at a time">
+          <div class="bcard bcard-a" style="--i:0">
+            <p class="bcard-line">¿Qué tal tu fin de semana?</p>
+            <svg class="ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-curls"/></svg>
           </div>
-          <div class="msg msg-you" style="--i:1">
-            <p class="bubble">Muy bien… I fui a la playa?</p>
+          <div class="bcard bcard-b" style="--i:1">
+            <p class="bcard-line">¡Fui a la playa!</p>
+            <svg class="ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-cloud"/></svg>
           </div>
-          <div class="msg msg-david" style="--i:2">
-            <img class="msg-avatar" src="assets/img/david.jpg" alt="" width="44" height="44" />
-            <p class="bubble">¡Casi! <s>I fui</s> <span class="fix">Fui</span> a la playa. You’re already speaking.</p>
-          </div>
-          <div class="msg msg-you" style="--i:3">
-            <p class="bubble">¡Fui a la playa con mis amigos!</p>
-          </div>
-          <div class="msg msg-david" style="--i:4">
-            <img class="msg-avatar" src="assets/img/david.jpg" alt="" width="44" height="44" />
-            <p class="bubble bubble-typing" aria-label="David is typing"><span></span><span></span><span></span></p>
+          <div class="bcard bcard-c" style="--i:2">
+            <ul class="bcard-details">
+              <li>In person in Toronto</li>
+              <li>Online, from anywhere</li>
+              <li>Free 15-min intro call</li>
+            </ul>
+            <svg class="ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-bubble"/></svg>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============ METHOD ============ -->
-    <section class="section section-white" id="method">
-      <div class="container method-grid">
-        <div class="section-head method-head">
+    <section class="section" id="method">
+      <div class="container">
+        <div class="deco" aria-hidden="true">
+          <svg class="ch dd" viewBox="0 0 140 140" style="top:70px;right:5%;width:120px"><use href="#dd-sun"/></svg>
+          <svg class="ch dd" viewBox="0 0 100 100" style="top:150px;right:22%;width:34px"><use href="#dd-sparkle"/></svg>
+        </div>
+        <div class="section-head one-line">
           <h2>Natural conversations, zero textbook boredom.</h2>
           <p>Language is alive. We trade grammar tables for spoken fluency, cultural intuition and study notes designed to be read.</p>
         </div>
 
-        <div class="method-list">
-          <article class="method-item">
-            <svg class="doodle" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12c0-3 2-5 6-5h20c4 0 6 2 6 5v13c0 3-2 5-6 5H22l-8 7 1-7c-5 0-7-2-7-5z"/><circle cx="17" cy="19" r="1.6"/><circle cx="24" cy="19" r="1.6"/><circle cx="31" cy="19" r="1.6"/></svg>
-            <div>
-              <h3>Speak from minute one</h3>
-              <p>No robotic memorizing. From the first session you’re thinking, answering and talking about things that actually matter to you.</p>
-              <details>
-                <summary>What a session looks like</summary>
-                <p>You talk about 80% of the time; I coach the other 20%. We discuss your interests, plans and upcoming trips instead of conjugation charts.</p>
-                <ul class="checks">
-                  <li>Build sentences right away using familiar anchor words</li>
-                  <li>Corrections noted live, so the conversation keeps flowing</li>
-                  <li>Role-play real moments: ordering, transit, dinners, meetings</li>
-                </ul>
-              </details>
-            </div>
+        <div class="method-grid">
+          <article class="mcard mcard-blue">
+            <h3>Speak from minute one</h3>
+            <p>No robotic memorizing. From the first session you’re thinking, answering and talking about things that actually matter to you.</p>
+            <details>
+              <summary>What a session looks like</summary>
+              <p>You talk about 80% of the time; I coach the other 20%. We discuss your interests, plans and upcoming trips instead of conjugation charts.</p>
+              <ul class="checks">
+                <li>Build sentences right away using familiar anchor words</li>
+                <li>Corrections noted live, so the conversation keeps flowing</li>
+                <li>Role-play real moments: ordering, transit, dinners, meetings</li>
+              </ul>
+            </details>
+            <svg class="ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-bubble"/></svg>
           </article>
 
-          <article class="method-item">
-            <svg class="doodle" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v27c0 1-1 2-2 2H12c-1 0-2-1-2-2V8c0-1 1-2 2-2z"/><path d="M30 6v8h8"/><path d="M16 22h16M16 28h16M16 34h9"/></svg>
-            <div>
-              <h3>Notes you’ll actually reread</h3>
-              <p>I’m a graphic designer, so I structure Spanish visually. After every lesson you get clean cheat sheets and your own Notion workspace.</p>
-              <details>
-                <summary>What you get</summary>
-                <p>Tricky grammar distilled into color-coded frameworks and printable reference cards instead of a 300-page textbook.</p>
-                <ul class="checks">
-                  <li>A personal Notion page, updated after each session</li>
-                  <li>One-page guides for the hard parts: por vs para, subjuntivo</li>
-                  <li>Voice notes to practice accent and intonation on the go</li>
-                </ul>
-              </details>
-            </div>
+          <article class="mcard mcard-white">
+            <h3>Notes you’ll actually reread</h3>
+            <p>I’m a graphic designer, so I structure Spanish visually. After every lesson you get clean cheat sheets and your own Notion workspace.</p>
+            <details>
+              <summary>What you get</summary>
+              <p>Tricky grammar distilled into color-coded frameworks and printable reference cards instead of a 300-page textbook.</p>
+              <ul class="checks">
+                <li>A personal Notion page, updated after each session</li>
+                <li>One-page guides for the hard parts: por vs para, subjuntivo</li>
+                <li>Voice notes to practice accent and intonation on the go</li>
+              </ul>
+            </details>
+            <svg class="ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-cloud"/></svg>
           </article>
 
-          <article class="method-item">
-            <svg class="doodle" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg>
-            <div>
-              <h3>Spanish the way people speak it</h3>
-              <p>Learn how locals really talk in Mexico City, Medellín, Madrid or Buenos Aires: the humor, the rhythm and the social cues.</p>
-              <details>
-                <summary>What we cover</summary>
-                <p>Classroom Spanish sounds stiff. We practice filler words, natural transitions and regional expressions so you sound like you belong.</p>
-                <ul class="checks">
-                  <li>Phrases tailored to where you’re traveling or moving</li>
-                  <li>Humor, irony and etiquette in social settings</li>
-                  <li>When to be formal at work and casual with friends</li>
-                </ul>
-              </details>
-            </div>
+          <article class="mcard mcard-blue">
+            <h3>Spanish the way people speak it</h3>
+            <p>Learn how locals really talk in Mexico City, Medellín, Madrid or Buenos Aires: the humor, the rhythm and the social cues.</p>
+            <details>
+              <summary>What we cover</summary>
+              <p>Classroom Spanish sounds stiff. We practice filler words, natural transitions and regional expressions so you sound like you belong.</p>
+              <ul class="checks">
+                <li>Phrases tailored to where you’re traveling or moving</li>
+                <li>Humor, irony and etiquette in social settings</li>
+                <li>When to be formal at work and casual with friends</li>
+              </ul>
+            </details>
+            <svg class="ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-curls"/></svg>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ============ FORMATS ============ -->
-    <section class="section" id="formats">
+    <section class="section section-blue" id="formats">
       <div class="container">
+        <div class="deco" aria-hidden="true">
+          <svg class="ch dd" viewBox="0 0 120 150" style="top:-24px;left:0;width:96px"><use href="#dd-plant"/></svg>
+          <svg class="ch dd" viewBox="0 0 100 100" style="top:0;right:6%;width:44px"><use href="#dd-sparkle"/></svg>
+          <svg class="ch dd" viewBox="0 0 100 100" style="top:70px;right:1%;width:40px;transform:rotate(12deg)"><use href="#dd-heart"/></svg>
+        </div>
         <div class="section-head center">
           <h2>Learn over coffee, or from anywhere</h2>
           <p>Prefer a video call, or a cozy Toronto café? Same method, same notes, your choice.</p>
         </div>
 
         <div class="formats-grid">
-          <article class="format format-blue">
-            <svg class="doodle doodle-lg" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 26h32v14c0 8-6 14-14 14h-4c-8 0-14-6-14-14z"/><path d="M44 30h4c4 0 6 3 6 6s-2 6-6 6h-5"/><path d="M22 18c0-3 3-4 3-7M30 18c0-3 3-4 3-7"/></svg>
+          <article class="format format-white">
             <h3>In person in Toronto</h3>
             <p>Practice face to face over an espresso. We meet in quiet, well-designed cafés or private workspaces downtown.</p>
             <ul class="dots">
@@ -175,11 +282,11 @@
               <li>Real-time feedback on pronunciation and body language</li>
               <li>Printed cheat sheets at every session</li>
             </ul>
-            <a href="#booking" class="btn btn-white" data-format="in-person">Choose in person</a>
+            <a href="#booking" class="btn btn-primary" data-format="in-person">Choose in person</a>
+            <svg class="ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-cup"/></svg>
           </article>
 
           <article class="format format-outline">
-            <svg class="doodle doodle-lg" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="32" rx="4"/><path d="M4 50h56"/><path d="M27 24l10 4-10 4z"/></svg>
             <h3>Online, wherever you are</h3>
             <p>HD lessons on Google Meet or Zoom, with shared visual notes and live whiteboard practice.</p>
             <ul class="dots">
@@ -187,16 +294,22 @@
               <li>Shared Google Doc or Notion notes, updated in class</li>
               <li>WhatsApp voice notes between sessions</li>
             </ul>
-            <a href="#booking" class="btn btn-primary" data-format="online">Choose online</a>
+            <a href="#booking" class="btn btn-white" data-format="online">Choose online</a>
+            <svg class="ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-laptop"/></svg>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ============ PRICING ============ -->
-    <section class="section section-white" id="pricing">
+    <section class="section" id="pricing">
       <div class="container">
-        <div class="section-head center">
+        <div class="deco" aria-hidden="true">
+          <svg class="ch dd" viewBox="0 0 120 100" style="top:-10px;left:0;width:120px;transform:rotate(-8deg)"><use href="#dd-notebook"/></svg>
+          <svg class="ch dd" viewBox="0 0 80 120" style="top:-20px;right:3%;width:44px;transform:rotate(10deg)"><use href="#dd-question"/></svg>
+          <svg class="ch dd" viewBox="0 0 100 100" style="top:80px;right:0;width:28px"><use href="#dd-sparkle"/></svg>
+        </div>
+        <div class="section-head center one-line">
           <h2>Simple packages, no contracts</h2>
           <p>Every package works for online and in-person Toronto sessions. No hidden fees.</p>
         </div>
@@ -228,20 +341,23 @@
             <a href="#booking" class="btn btn-ghost" data-package="5-class accelerator">Get the 5-class pack</a>
           </article>
 
-          <article class="plan plan-featured">
-            <p class="plan-flag">Most popular</p>
-            <h3>Monthly immersion</h3>
-            <p class="price"><span class="amount">$420</span> <span class="per">per month</span></p>
-            <p class="plan-desc">Two sessions a week for steady, natural fluency that stays with you.</p>
-            <ul class="checks">
-              <li>8 private 50-minute sessions</li>
-              <li>In person in Toronto or online</li>
-              <li>WhatsApp voice-note coaching between lessons</li>
-              <li>Personal Notion workspace and cheat sheets</li>
-              <li>Priority rescheduling and held time slots</li>
-            </ul>
-            <a href="#booking" class="btn btn-primary" data-package="Monthly immersion">Start monthly sessions</a>
-          </article>
+          <div class="plan-peek">
+            <svg class="ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-curls"/></svg>
+            <article class="plan plan-featured">
+              <p class="plan-flag">Most popular</p>
+              <h3>Monthly immersion</h3>
+              <p class="price"><span class="amount">$420</span> <span class="per">per month</span></p>
+              <p class="plan-desc">Two sessions a week for steady, natural fluency that stays with you.</p>
+              <ul class="checks">
+                <li>8 private 50-minute sessions</li>
+                <li>In person in Toronto or online</li>
+                <li>WhatsApp voice-note coaching between lessons</li>
+                <li>Personal Notion workspace and cheat sheets</li>
+                <li>Priority rescheduling and held time slots</li>
+              </ul>
+              <a href="#booking" class="btn btn-white" data-package="Monthly immersion">Start monthly sessions</a>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -249,7 +365,13 @@
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about">
       <div class="container about-grid">
+        <div class="deco" aria-hidden="true">
+          <svg class="ch dd" viewBox="0 0 100 130" style="top:-30px;right:2%;width:64px;transform:rotate(8deg)"><use href="#dd-pin"/></svg>
+          <svg class="ch dd" viewBox="0 0 120 60" style="bottom:-50px;right:8%;width:110px"><use href="#dd-squiggle"/></svg>
+          <svg class="ch dd" viewBox="0 0 100 100" style="bottom:-20px;right:30%;width:30px"><use href="#dd-sparkle"/></svg>
+        </div>
         <figure class="about-photo">
+          <svg class="ch ch-loops" viewBox="0 0 200 120" aria-hidden="true"><use href="#ch-loops"/></svg>
           <img src="assets/img/david.jpg" alt="David smiling with his arms crossed, leaning on a train at golden hour" width="896" height="1195" loading="lazy" />
         </figure>
 
@@ -276,10 +398,15 @@
     </section>
 
     <!-- ============ BOOKING ============ -->
-    <section class="section section-wash" id="booking">
+    <section class="section section-blue" id="booking">
       <div class="container">
+        <div class="deco" aria-hidden="true">
+          <svg class="ch dd" viewBox="0 0 180 110" style="top:-30px;left:0;width:150px;transform:scaleX(-1) rotate(-4deg)"><use href="#dd-plane"/></svg>
+          <svg class="ch dd" viewBox="0 0 100 100" style="top:-10px;right:5%;width:46px"><use href="#dd-sparkle"/></svg>
+          <svg class="ch dd" viewBox="0 0 100 100" style="top:70px;right:1%;width:36px;transform:rotate(-10deg)"><use href="#dd-heart"/></svg>
+        </div>
         <div class="section-head center">
-          <h2>Book your free 15-minute intro call</h2>
+          <h2>Book your free 15‑minute intro call</h2>
           <p>No cost, no pressure. We’ll talk about your goals and pick the right way to start.</p>
         </div>
 
@@ -287,7 +414,11 @@
           <div class="booking-col">
             <h3 class="step-title">Pick a day and time</h3>
             <div class="cal-head">
-              <span id="cal-month"></span>
+              <div class="cal-nav">
+                <button type="button" class="cal-arrow" id="cal-prev" aria-label="Previous month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <span id="cal-month" aria-live="polite"></span>
+                <button type="button" class="cal-arrow" id="cal-next" aria-label="Next month"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              </div>
               <span class="cal-tz">Toronto time</span>
             </div>
             <div class="cal-weekdays" aria-hidden="true">
@@ -358,8 +489,13 @@
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="section section-white" id="faq">
+    <section class="section" id="faq">
       <div class="container narrow">
+        <div class="deco" aria-hidden="true">
+          <svg class="ch dd dd-wide" viewBox="0 0 80 120" style="top:110px;left:-190px;width:60px;transform:rotate(-12deg)"><use href="#dd-question"/></svg>
+          <svg class="ch dd dd-wide" viewBox="0 0 120 150" style="top:300px;right:-210px;width:100px"><use href="#dd-plant"/></svg>
+          <svg class="ch dd dd-wide" viewBox="0 0 100 100" style="top:40px;right:-150px;width:40px"><use href="#dd-sparkle"/></svg>
+        </div>
         <div class="section-head center">
           <h2>Questions people ask</h2>
         </div>
@@ -400,11 +536,13 @@
       </nav>
       <p class="footer-legal">&copy; <span id="year">2026</span> Charla con David. Toronto and online.</p>
     </div>
+    <svg class="ch footer-ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-cloud"/></svg>
   </footer>
 
   <!-- ============ CONFIRMATION ============ -->
   <dialog class="modal" id="success-modal" aria-labelledby="modal-title">
-    <div class="modal-bubble">
+    <div class="modal-card">
+      <svg class="ch modal-ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-curls"/></svg>
       <h3 id="modal-title" class="script-title">¡Nos vemos pronto!</h3>
       <p>Thanks, <strong id="modal-name"></strong>. Your request is in for:</p>
       <div class="modal-slot">
