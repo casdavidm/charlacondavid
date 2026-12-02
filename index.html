@@ -1,1230 +1,421 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Charla con David | Spanish Tutoring & Mentorship</title>
-  <meta name="description" content="Natural conversations, zero textbook boredom. Boutique online and in-person Spanish tutoring in Toronto with David." />
+  <title>Charla con David | Spanish Tutoring in Toronto &amp; Online</title>
+  <meta name="description" content="Natural conversations, zero textbook boredom. 1-on-1 Spanish tutoring with David, in person in Toronto or online from anywhere." />
+  <meta name="theme-color" content="#0034D3" />
 
-  <!-- Preconnect to Font CDNs -->
+  <meta property="og:title" content="Charla con David | Spanish Tutoring" />
+  <meta property="og:description" content="Natural conversations, zero textbook boredom. 1-on-1 Spanish in Toronto or online." />
+  <meta property="og:image" content="https://charlacondavid.netlify.app/assets/img/logo.png" />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Sacramento&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              canvas: '#F7F3EB',
-              card: '#FDFBF7',
-              border: '#E8E2D5',
-              blue: '#0040FF',
-              'blue-light': '#E9EFFF',
-              sky: '#85B6FF',
-              dark: '#0A1128',
-              muted: '#687284'
-            }
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            script: ['"Sacramento"', '"Snell Roundhand"', '"Brush Script MT"', 'cursive']
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    @font-face {
-      font-family: 'Sacramento';
-      font-style: normal;
-      font-weight: 400;
-      font-display: swap;
-      src: url('https://fonts.gstatic.com/s/sacramento/v17/buEzpo6gcdjy0EiZMBUG4C0f_Q.woff2') format('woff2');
-    }
-
-    .font-script {
-      font-family: 'Sacramento', 'Snell Roundhand', 'Brush Script MT', cursive !important;
-      font-weight: 400 !important;
-      font-style: normal !important;
-      line-height: 1.15 !important;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    .minimal-shadow {
-      box-shadow: 0 10px 30px -10px rgba(10, 17, 40, 0.05);
-    }
-    .minimal-card-hover {
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .minimal-card-hover:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 36px -12px rgba(0, 64, 255, 0.12);
-      border-color: #0040FF;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
-<body class="bg-brand-canvas text-brand-dark font-sans selection:bg-brand-blue selection:text-white antialiased">
+<body>
 
-  <header class="sticky top-0 z-50 bg-brand-canvas/90 backdrop-blur-md border-b border-brand-border/60">
-    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      
-      <!-- Brand Logo in Navigation -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="h-12 w-auto flex items-center justify-center">
-          <img 
-            id="nav-logo"
-            src="logosvg.png" 
-            alt="Charla con David Logo" 
-            class="site-logo h-11 w-auto object-contain transition-transform group-hover:scale-105"
-            onerror="handleLogoError(this, 'nav-logo-fallback')"
-          />
-          <div id="nav-logo-fallback" class="hidden items-center gap-2">
-            <svg class="w-8 h-8 text-brand-blue" viewBox="0 0 100 80" fill="none">
-              <rect x="5" y="15" width="55" height="38" rx="14" stroke="currentColor" stroke-width="6"/>
-              <circle cx="22" cy="34" r="3.5" fill="currentColor"/>
-              <circle cx="33" cy="34" r="3.5" fill="currentColor"/>
-              <circle cx="44" cy="34" r="3.5" fill="currentColor"/>
-              <rect x="42" y="5" width="50" height="34" rx="12" stroke="currentColor" stroke-width="5"/>
-            </svg>
-            <div class="flex flex-col">
-              <span class="font-extrabold text-brand-blue text-sm tracking-tight leading-none">CHARLA CON DAVID</span>
-              <span class="text-[9px] font-bold tracking-widest text-brand-dark/70 uppercase mt-0.5">Spanish Tutoring</span>
-            </div>
-          </div>
-        </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Charla con David, back to top">
+        <img src="assets/img/logo.png" alt="Charla con David, Spanish Tutoring" width="1448" height="1239" />
       </a>
 
-      <!-- Desktop Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-brand-dark/80">
-        <a href="#method" onclick="smoothNav(event, 'method')" class="hover:text-brand-blue transition-colors">The Method</a>
-        <a href="#formats" onclick="smoothNav(event, 'formats')" class="hover:text-brand-blue transition-colors">Online &amp; In-Person</a>
-        <a href="#pricing" onclick="smoothNav(event, 'pricing')" class="hover:text-brand-blue transition-colors">Packages</a>
-        <a href="#about" onclick="smoothNav(event, 'about')" class="hover:text-brand-blue transition-colors">About David</a>
-        <a href="#faq" onclick="smoothNav(event, 'faq')" class="hover:text-brand-blue transition-colors">FAQ</a>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="#method">The method</a>
+        <a href="#formats">Online &amp; in person</a>
+        <a href="#pricing">Packages</a>
+        <a href="#about">About David</a>
+        <a href="#faq">FAQ</a>
+        <a href="#booking" class="btn btn-primary nav-cta-mobile">Book a free intro</a>
       </nav>
 
-      <!-- Action Button -->
-      <div class="flex items-center gap-3">
-        <a 
-          href="#booking" 
-          onclick="smoothNav(event, 'booking')" 
-          class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-bold bg-brand-blue text-white hover:bg-brand-blue/90 shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
-        >
-          Book Free Intro
-        </a>
+      <div class="header-actions">
+        <a href="#booking" class="btn btn-primary btn-sm header-cta">Book a free intro</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <section id="hero" class="relative pt-12 pb-24 md:pt-20 md:pb-32 overflow-hidden">
-    <!-- Top-Left Spiral Ornament -->
-    <div class="absolute top-4 -left-6 md:left-4 w-32 md:w-44 text-brand-blue/40 pointer-events-none select-none">
-      <svg viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
-        <path d="M 80 80 A 12 12 0 0 0 80 56 A 24 24 0 0 0 60 98 A 38 38 0 0 0 115 110 A 55 55 0 0 0 135 45 A 72 72 0 0 0 35 30" />
-      </svg>
-    </div>
+  <main id="main">
 
-    <!-- Top-Right Ribbon Curl Ornament -->
-    <div class="absolute top-6 right-2 md:right-8 w-28 md:w-36 text-brand-blue/40 pointer-events-none select-none">
-      <svg viewBox="0 0 140 180" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
-        <path d="M 40 10 C 130 30, 110 100, 45 100 C 10 100, 20 160, 120 160" />
-      </svg>
-    </div>
-
-    <!-- Bottom-Left Star Ornament -->
-    <div class="absolute -bottom-8 left-4 md:left-12 w-28 md:w-40 text-brand-blue/35 pointer-events-none select-none">
-      <svg viewBox="0 0 140 140" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="70,8 86,48 132,48 96,76 108,122 70,96 32,122 44,76 8,48 54,48" />
-      </svg>
-    </div>
-
-    <!-- Bottom-Right Wavy Wave Ornament -->
-    <div class="absolute bottom-4 -right-4 md:right-8 w-32 md:w-48 text-brand-blue/35 pointer-events-none select-none">
-      <svg viewBox="0 0 160 120" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
-        <path d="M 20 80 C 60 20, 100 130, 150 40" />
-      </svg>
-    </div>
-
-    <div class="max-w-6xl mx-auto px-6 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        
-        <!-- Left Column: Copy -->
-        <div class="lg:col-span-7 text-center lg:text-left">
-          <!-- Tag Pill -->
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-brand-border text-brand-dark/80 text-xs font-semibold uppercase tracking-wider mb-6 minimal-shadow">
-            <span class="w-2 h-2 rounded-full bg-brand-blue animate-pulse"></span>
-            Online &amp; In-Person &bull; Toronto &bull; Global
-          </div>
-
-          <!-- Main Headline with Sacramento font -->
-          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-brand-dark leading-[1.08] mb-6">
-            Speak Spanish<br>
-            <span class="font-script text-brand-blue text-5xl sm:text-7xl lg:text-8xl block mt-1 pb-2">naturally with David</span>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-where">Online, or in person in Toronto</p>
+          <h1 class="hero-title">
+            <span class="hero-title-main">Speak Spanish</span>
+            <span class="hero-title-script">naturally, con David</span>
           </h1>
-
-          <p class="text-lg sm:text-xl text-brand-muted max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal mb-8">
-            Boutique 1-on-1 language mentorship designed for creatives, travelers, and modern professionals. Skip boring grammar drills for real conversation and structured visual notes.
+          <p class="hero-lede">
+            1-on-1 Spanish for creatives, travelers and busy professionals. We skip the grammar drills and spend the hour talking, with clear visual notes so it sticks.
           </p>
-
-          <!-- CTAs -->
-          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
-            <a 
-              href="#booking" 
-              onclick="smoothNav(event, 'booking')" 
-              class="w-full sm:w-auto px-8 py-4 rounded-full text-base font-bold bg-brand-blue text-white hover:bg-brand-blue/90 shadow-md transition-all text-center hover:scale-[1.02]"
-            >
-              Book Free 15-Min Intro
-            </a>
-            <a 
-              href="#formats" 
-              onclick="smoothNav(event, 'formats')" 
-              class="w-full sm:w-auto px-8 py-4 rounded-full text-base font-bold bg-white text-brand-dark border border-brand-border hover:border-brand-blue transition-all text-center"
-            >
-              See Formats &amp; Toronto Spots
-            </a>
+          <div class="hero-ctas">
+            <a href="#booking" class="btn btn-primary btn-lg">Book a free 15-min intro</a>
+            <a href="#formats" class="btn btn-ghost btn-lg">See how sessions work</a>
           </div>
-
-          <!-- Social Proof Mini Pill -->
-          <div class="flex items-center justify-center lg:justify-start gap-4 pt-2">
-            <div class="flex -space-x-2.5 overflow-hidden">
-              <img class="inline-block h-9 w-9 rounded-full ring-2 ring-brand-canvas object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Student">
-              <img class="inline-block h-9 w-9 rounded-full ring-2 ring-brand-canvas object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="Student">
-              <img class="inline-block h-9 w-9 rounded-full ring-2 ring-brand-canvas object-cover" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=120&q=80" alt="Student">
-            </div>
-            <div class="text-xs text-brand-muted text-left">
-              <span class="font-bold text-brand-dark">40+ active learners</span><br>
-              in Toronto, NYC, London &amp; beyond
-            </div>
-          </div>
+          <p class="hero-proof"><strong>40+ learners</strong> in Toronto, NYC, London and beyond</p>
         </div>
 
-        <!-- Right Column: Hero Showcase Card -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm sm:max-w-md bg-brand-card rounded-3xl p-8 sm:p-10 border border-brand-border minimal-shadow overflow-hidden text-center">
-            
-            <!-- Corner subtle doodle -->
-            <div class="absolute -top-3 -right-3 w-16 text-brand-blue/30 pointer-events-none">
-              <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="5">
-                <path d="M 20 20 C 50 10, 70 50, 40 70" />
-              </svg>
-            </div>
-
-            <!-- Logo display -->
-            <div class="flex flex-col items-center justify-center mb-6 p-2">
-              <div class="relative w-full flex items-center justify-center min-h-[140px]">
-                <img 
-                  id="hero-logo"
-                  src="logosvg.png" 
-                  alt="Charla con David" 
-                  class="site-logo w-64 sm:w-72 max-h-56 object-contain"
-                  onerror="handleLogoError(this, 'hero-fallback')"
-                />
-              </div>
-
-              <!-- High-Fidelity SVG Brand Logo Representation Fallback -->
-              <div id="hero-fallback" class="hidden">
-                <div class="flex flex-col items-center select-none py-2">
-                  <div class="relative w-36 h-24 mb-1">
-                    <div class="absolute top-0 right-1 w-20 h-14 rounded-2xl border-[3.5px] border-brand-blue bg-white flex items-center justify-center gap-1.5 shadow-sm transform rotate-[4deg]">
-                      <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
-                      <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
-                      <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
-                      <div class="absolute -bottom-2 right-4 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-brand-blue"></div>
-                    </div>
-                    <div class="absolute bottom-1 left-1 w-22 h-15 rounded-2xl border-[3.5px] border-brand-blue bg-white flex items-center justify-center gap-1.5 shadow-sm z-10">
-                      <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
-                      <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
-                      <span class="w-2 h-2 rounded-full bg-brand-blue"></span>
-                      <div class="absolute -bottom-2 left-5 w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-brand-blue"></div>
-                    </div>
-                  </div>
-
-                  <span class="text-4xl sm:text-5xl font-[900] tracking-tight text-brand-blue leading-none">
-                    CHARLA
-                  </span>
-                  <span class="font-script text-4xl sm:text-5xl text-brand-blue -mt-2.5 sm:-mt-3 z-10">
-                    Con David
-                  </span>
-                  <span class="text-[10px] sm:text-[11px] font-extrabold tracking-[0.35em] text-brand-blue uppercase mt-1">
-                    SPANISH TUTORING
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Mini pill features -->
-            <div class="flex flex-wrap items-center justify-center gap-2 pt-4 border-t border-brand-border/60">
-              <span class="text-xs px-3 py-1 rounded-full bg-brand-canvas text-brand-dark/80 font-medium">✨ In-Person Toronto</span>
-              <span class="text-xs px-3 py-1 rounded-full bg-brand-canvas text-brand-dark/80 font-medium">💻 1-on-1 Online</span>
-              <span class="text-xs px-3 py-1 rounded-full bg-brand-canvas text-brand-dark/80 font-medium">📝 Visual Notes</span>
-            </div>
+        <!-- The signature moment: a lesson as a conversation -->
+        <div class="chat" aria-label="Example of a conversation during a lesson">
+          <div class="msg msg-david" style="--i:0">
+            <img class="msg-avatar" src="assets/img/david.jpg" alt="" width="44" height="44" />
+            <p class="bubble">¡Hola! ¿Qué tal tu fin de semana?</p>
+          </div>
+          <div class="msg msg-you" style="--i:1">
+            <p class="bubble">Muy bien… I fui a la playa?</p>
+          </div>
+          <div class="msg msg-david" style="--i:2">
+            <img class="msg-avatar" src="assets/img/david.jpg" alt="" width="44" height="44" />
+            <p class="bubble">¡Casi! <s>I fui</s> <span class="fix">Fui</span> a la playa. You’re already speaking.</p>
+          </div>
+          <div class="msg msg-you" style="--i:3">
+            <p class="bubble">¡Fui a la playa con mis amigos!</p>
+          </div>
+          <div class="msg msg-david" style="--i:4">
+            <img class="msg-avatar" src="assets/img/david.jpg" alt="" width="44" height="44" />
+            <p class="bubble bubble-typing" aria-label="David is typing"><span></span><span></span><span></span></p>
           </div>
         </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="method" class="py-20 md:py-28 bg-white border-y border-brand-border/60">
-    <div class="max-w-6xl mx-auto px-6">
-      
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="font-script text-brand-blue text-4xl sm:text-5xl block mb-2">How we actually learn</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
-          Natural conversations, zero textbook boredom.
-        </h2>
-        <p class="text-brand-muted text-base sm:text-lg mt-3 font-normal">
-          Language is alive. We strip away stale grammar tables in favor of spoken fluency, cultural intuition, and beautifully designed study materials.
-        </p>
+    <!-- ============ METHOD ============ -->
+    <section class="section section-white" id="method">
+      <div class="container method-grid">
+        <div class="section-head method-head">
+          <h2>Natural conversations, zero textbook boredom.</h2>
+          <p>Language is alive. We trade grammar tables for spoken fluency, cultural intuition and study notes designed to be read.</p>
+        </div>
+
+        <div class="method-list">
+          <article class="method-item">
+            <svg class="doodle" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12c0-3 2-5 6-5h20c4 0 6 2 6 5v13c0 3-2 5-6 5H22l-8 7 1-7c-5 0-7-2-7-5z"/><circle cx="17" cy="19" r="1.6"/><circle cx="24" cy="19" r="1.6"/><circle cx="31" cy="19" r="1.6"/></svg>
+            <div>
+              <h3>Speak from minute one</h3>
+              <p>No robotic memorizing. From the first session you’re thinking, answering and talking about things that actually matter to you.</p>
+              <details>
+                <summary>What a session looks like</summary>
+                <p>You talk about 80% of the time; I coach the other 20%. We discuss your interests, plans and upcoming trips instead of conjugation charts.</p>
+                <ul class="checks">
+                  <li>Build sentences right away using familiar anchor words</li>
+                  <li>Corrections noted live, so the conversation keeps flowing</li>
+                  <li>Role-play real moments: ordering, transit, dinners, meetings</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+
+          <article class="method-item">
+            <svg class="doodle" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v27c0 1-1 2-2 2H12c-1 0-2-1-2-2V8c0-1 1-2 2-2z"/><path d="M30 6v8h8"/><path d="M16 22h16M16 28h16M16 34h9"/></svg>
+            <div>
+              <h3>Notes you’ll actually reread</h3>
+              <p>I’m a graphic designer, so I structure Spanish visually. After every lesson you get clean cheat sheets and your own Notion workspace.</p>
+              <details>
+                <summary>What you get</summary>
+                <p>Tricky grammar distilled into color-coded frameworks and printable reference cards instead of a 300-page textbook.</p>
+                <ul class="checks">
+                  <li>A personal Notion page, updated after each session</li>
+                  <li>One-page guides for the hard parts: por vs para, subjuntivo</li>
+                  <li>Voice notes to practice accent and intonation on the go</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+
+          <article class="method-item">
+            <svg class="doodle" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg>
+            <div>
+              <h3>Spanish the way people speak it</h3>
+              <p>Learn how locals really talk in Mexico City, Medellín, Madrid or Buenos Aires: the humor, the rhythm and the social cues.</p>
+              <details>
+                <summary>What we cover</summary>
+                <p>Classroom Spanish sounds stiff. We practice filler words, natural transitions and regional expressions so you sound like you belong.</p>
+                <ul class="checks">
+                  <li>Phrases tailored to where you’re traveling or moving</li>
+                  <li>Humor, irony and etiquette in social settings</li>
+                  <li>When to be formal at work and casual with friends</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-        <!-- Card 1 -->
-        <div class="bg-brand-card p-8 rounded-3xl border border-brand-border minimal-card-hover flex flex-col justify-between transition-all">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-brand-blue-light text-brand-blue flex items-center justify-center text-xl mb-6 font-bold">
-              01
-            </div>
-            <h3 class="text-xl font-bold text-brand-dark mb-3">Speak From Minute One</h3>
-            <p class="text-brand-muted text-sm leading-relaxed">
-              No robotic memorization. From our very first session, you are actively thinking, responding, and communicating in real-world contexts.
-            </p>
-          </div>
+    <!-- ============ FORMATS ============ -->
+    <section class="section" id="formats">
+      <div class="container">
+        <div class="section-head center">
+          <h2>Learn over coffee, or from anywhere</h2>
+          <p>Prefer a video call, or a cozy Toronto café? Same method, same notes, your choice.</p>
+        </div>
 
-          <!-- Interactive Expandable Drawer 1 -->
-          <div id="method-detail-1" class="hidden mt-6 pt-5 border-t border-brand-border/60 text-xs text-brand-dark/90 space-y-3 bg-white/70 p-4 rounded-2xl">
-            <div class="font-bold text-brand-blue flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
-              <span>💡</span>
-              <span>The In-Session Breakdown</span>
-            </div>
-            <p class="text-brand-muted leading-relaxed">
-              <strong>80% student speaking time / 20% coaching.</strong> Instead of drilling conjugation charts, we discuss your real interests, hobbies, or upcoming travels.
-            </p>
-            <ul class="space-y-1.5 text-brand-dark">
-              <li class="flex items-start gap-1.5">
-                <span class="text-brand-blue font-bold">✓</span>
-                <span>Immediate sentence construction with native anchor words.</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-brand-blue font-bold">✓</span>
-                <span>Gentle live note-taking so conversation is never interrupted.</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-brand-blue font-bold">✓</span>
-                <span>Roleplay scenarios: ordering, transit, dinners &amp; meetings.</span>
-              </li>
+        <div class="formats-grid">
+          <article class="format format-blue">
+            <svg class="doodle doodle-lg" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 26h32v14c0 8-6 14-14 14h-4c-8 0-14-6-14-14z"/><path d="M44 30h4c4 0 6 3 6 6s-2 6-6 6h-5"/><path d="M22 18c0-3 3-4 3-7M30 18c0-3 3-4 3-7"/></svg>
+            <h3>In person in Toronto</h3>
+            <p>Practice face to face over an espresso. We meet in quiet, well-designed cafés or private workspaces downtown.</p>
+            <ul class="dots">
+              <li>Queen West, Ossington, Financial District, Yorkville</li>
+              <li>Real-time feedback on pronunciation and body language</li>
+              <li>Printed cheat sheets at every session</li>
             </ul>
-          </div>
+            <a href="#booking" class="btn btn-white" data-format="in-person">Choose in person</a>
+          </article>
 
-          <!-- Clickable Action Trigger 1 (Without right arrow) -->
-          <button 
-            type="button"
-            id="method-btn-1"
-            onclick="toggleMethodCard(1)" 
-            class="pt-6 mt-6 border-t border-brand-border/50 text-xs font-bold text-brand-blue flex items-center justify-between group hover:text-brand-dark transition-colors cursor-pointer w-full text-left"
-          >
-            <span id="method-btn-text-1">Contextual Immersion</span>
-            <span class="w-6 h-6 rounded-full bg-brand-blue-light text-brand-blue flex items-center justify-center text-xs group-hover:scale-110 transition-transform">
-              ↓
-            </span>
-          </button>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="bg-brand-card p-8 rounded-3xl border border-brand-border minimal-card-hover flex flex-col justify-between transition-all">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-brand-blue-light text-brand-blue flex items-center justify-center text-xl mb-6 font-bold">
-              02
-            </div>
-            <h3 class="text-xl font-bold text-brand-dark mb-3">Visual Memory Aids</h3>
-            <p class="text-brand-muted text-sm leading-relaxed">
-              As a designer, I structure Spanish visually. You receive clean, bespoke cheat sheets and dedicated Notion workspaces after every lesson.
-            </p>
-          </div>
-
-          <!-- Interactive Expandable Drawer 2 -->
-          <div id="method-detail-2" class="hidden mt-6 pt-5 border-t border-brand-border/60 text-xs text-brand-dark/90 space-y-3 bg-white/70 p-4 rounded-2xl">
-            <div class="font-bold text-brand-blue flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
-              <span>🎨</span>
-              <span>Designer-Crafted Tools</span>
-            </div>
-            <p class="text-brand-muted leading-relaxed">
-              Ditch 300-page textbooks. Complex grammar rules are distilled into intuitive color-coded frameworks and printable reference cards.
-            </p>
-            <ul class="space-y-1.5 text-brand-dark">
-              <li class="flex items-start gap-1.5">
-                <span class="text-brand-blue font-bold">✓</span>
-                <span>Personal Notion dashboard updated after each session.</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-brand-blue font-bold">✓</span>
-                <span>Visual cheat-sheet one-pagers for tricky tenses (por vs para, subjuntivo).</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-brand-blue font-bold">✓</span>
-                <span>Audio voice notes to review accent and intonation on the go.</span>
-              </li>
+          <article class="format format-outline">
+            <svg class="doodle doodle-lg" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="32" rx="4"/><path d="M4 50h56"/><path d="M27 24l10 4-10 4z"/></svg>
+            <h3>Online, wherever you are</h3>
+            <p>HD lessons on Google Meet or Zoom, with shared visual notes and live whiteboard practice.</p>
+            <ul class="dots">
+              <li>Flexible times across EST, PST, GMT and Europe</li>
+              <li>Shared Google Doc or Notion notes, updated in class</li>
+              <li>WhatsApp voice notes between sessions</li>
             </ul>
-          </div>
-
-          <!-- Clickable Action Trigger 2 (Without right arrow) -->
-          <button 
-            type="button"
-            id="method-btn-2"
-            onclick="toggleMethodCard(2)" 
-            class="pt-6 mt-6 border-t border-brand-border/50 text-xs font-bold text-brand-blue flex items-center justify-between group hover:text-brand-dark transition-colors cursor-pointer w-full text-left"
-          >
-            <span id="method-btn-text-2">Custom Study Kits</span>
-            <span class="w-6 h-6 rounded-full bg-brand-blue-light text-brand-blue flex items-center justify-center text-xs group-hover:scale-110 transition-transform">
-              ↓
-            </span>
-          </button>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="bg-brand-card p-8 rounded-3xl border border-brand-border minimal-card-hover flex flex-col justify-between transition-all">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-brand-blue-light text-brand-blue flex items-center justify-center text-xl mb-6 font-bold">
-              03
-            </div>
-            <h3 class="text-xl font-bold text-brand-dark mb-3">Cultural Nuance &amp; Slang</h3>
-            <p class="text-brand-muted text-sm leading-relaxed">
-              Learn the way locals truly speak in Mexico City, Medellín, Madrid, or Buenos Aires. Understand humor, rhythm, and social nuances with confidence.
-            </p>
-          </div>
-
-          <!-- Interactive Expandable Drawer 3 -->
-          <div id="method-detail-3" class="hidden mt-6 pt-5 border-t border-brand-border/60 text-xs text-brand-dark/90 space-y-3 bg-white/70 p-4 rounded-2xl">
-            <div class="font-bold text-brand-blue flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
-              <span>🌎</span>
-              <span>Real Street Fluency</span>
-            </div>
-            <p class="text-brand-muted leading-relaxed">
-              Classroom Spanish sounds robotic. We teach natural filler words, conversational transitions, and regional expressions so you sound like an insider.
-            </p>
-            <ul class="space-y-1.5 text-brand-dark">
-              <li class="flex items-start gap-1.5">
-                <span class="text-brand-blue font-bold">✓</span>
-                <span>Dialect-tailored phrases based on where you are traveling or moving.</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-brand-blue font-bold">✓</span>
-                <span>Humor, irony, and conversational etiquette in social settings.</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-brand-blue font-bold">✓</span>
-                <span>Distinction between formal business etiquette and casual friends talk.</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Clickable Action Trigger 3 (Without right arrow) -->
-          <button 
-            type="button"
-            id="method-btn-3"
-            onclick="toggleMethodCard(3)" 
-            class="pt-6 mt-6 border-t border-brand-border/50 text-xs font-bold text-brand-blue flex items-center justify-between group hover:text-brand-dark transition-colors cursor-pointer w-full text-left"
-          >
-            <span id="method-btn-text-3">Real Colloquial Spanish</span>
-            <span class="w-6 h-6 rounded-full bg-brand-blue-light text-brand-blue flex items-center justify-center text-xs group-hover:scale-110 transition-transform">
-              ↓
-            </span>
-          </button>
+            <a href="#booking" class="btn btn-primary" data-format="online">Choose online</a>
+          </article>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- ============ PRICING ============ -->
+    <section class="section section-white" id="pricing">
+      <div class="container">
+        <div class="section-head center">
+          <h2>Simple packages, no contracts</h2>
+          <p>Every package works for online and in-person Toronto sessions. No hidden fees.</p>
+        </div>
 
-  <section id="formats" class="py-20 md:py-28 bg-brand-canvas">
-    <div class="max-w-6xl mx-auto px-6">
-      
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="font-script text-brand-blue text-4xl sm:text-5xl block mb-2">Designed for your lifestyle</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
-          Learn anywhere: Online or In-Person
-        </h2>
-        <p class="text-brand-muted text-base sm:text-lg mt-3 font-normal">
-          Whether you prefer the convenience of video calls or the sensory atmosphere of a cozy Toronto cafe, your learning adapts to you.
-        </p>
+        <div class="pricing-grid">
+          <article class="plan">
+            <h3>Drop-in trial</h3>
+            <p class="price"><span class="amount">$35</span> <span class="per">per 30-min session</span></p>
+            <p class="plan-desc">Find your level, talk through your goals and see how the sessions feel.</p>
+            <ul class="checks">
+              <li>Level check with live feedback</li>
+              <li>Goal mapping and a conversation roadmap</li>
+              <li>Google Meet or a Toronto café</li>
+              <li>No ongoing commitment</li>
+            </ul>
+            <a href="#booking" class="btn btn-ghost" data-package="Drop-in trial">Book a trial</a>
+          </article>
+
+          <article class="plan">
+            <h3>5-class accelerator</h3>
+            <p class="price"><span class="amount">$275</span> <span class="per">for 5 classes</span></p>
+            <p class="plan-desc">A focused sprint before a trip, a move or a big conversation.</p>
+            <ul class="checks">
+              <li>5 private 50-minute sessions</li>
+              <li>Travel, ordering and regional slang guides</li>
+              <li>Visual vocabulary one-pagers after each class</li>
+              <li>Valid for 3 months, flexible scheduling</li>
+            </ul>
+            <a href="#booking" class="btn btn-ghost" data-package="5-class accelerator">Get the 5-class pack</a>
+          </article>
+
+          <article class="plan plan-featured">
+            <p class="plan-flag">Most popular</p>
+            <h3>Monthly immersion</h3>
+            <p class="price"><span class="amount">$420</span> <span class="per">per month</span></p>
+            <p class="plan-desc">Two sessions a week for steady, natural fluency that stays with you.</p>
+            <ul class="checks">
+              <li>8 private 50-minute sessions</li>
+              <li>In person in Toronto or online</li>
+              <li>WhatsApp voice-note coaching between lessons</li>
+              <li>Personal Notion workspace and cheat sheets</li>
+              <li>Priority rescheduling and held time slots</li>
+            </ul>
+            <a href="#booking" class="btn btn-primary" data-package="Monthly immersion">Start monthly sessions</a>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- In Person Toronto -->
-        <div class="bg-white p-8 sm:p-10 rounded-3xl border border-brand-border minimal-shadow relative overflow-hidden">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue-light text-brand-blue text-xs font-bold uppercase tracking-wider mb-6">
-            ☕ In-Person Experience
-          </div>
-          <h3 class="text-2xl font-extrabold text-brand-dark mb-4">Toronto Coffee Shops &amp; Spaces</h3>
-          <p class="text-brand-muted text-sm sm:text-base leading-relaxed mb-6">
-            Sit down over an espresso and practice authentic conversation face-to-face. We meet in relaxed, design-forward cafes or private workspaces across downtown Toronto.
-          </p>
-          <ul class="space-y-3 text-sm text-brand-dark/90 font-medium mb-8">
-            <li class="flex items-center gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
-              Popular spots: Queen West, Ossington, Financial District, Yorkville
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <figure class="about-photo">
+          <img src="assets/img/david.jpg" alt="David smiling with his arms crossed, leaning on a train at golden hour" width="896" height="1195" loading="lazy" />
+        </figure>
+
+        <div class="about-copy">
+          <h2 class="script-title">Hola, soy David.</h2>
+          <p>I’m a graphic designer and educator who lives between English and Spanish. I started <strong>Charla con David</strong> after watching friends spend months on flashcards without ever feeling brave enough to order a coffee in Spanish.</p>
+          <p>My approach is simple: we learn through real conversation, cultural nuance and clear visual systems. Whether we meet over a flat white in Toronto or on a video call across the world, the goal is real confidence.</p>
+          <ul class="facts">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Based in Toronto, Ontario
             </li>
-            <li class="flex items-center gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
-              Natural body language, pronunciation feedback &amp; real dialogue
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>
+              Graphic designer and tutor
             </li>
-            <li class="flex items-center gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
-              Printed custom cheat sheets provided each session
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 010 5H17"/></svg>
+              Espresso enthusiast
             </li>
           </ul>
-          <a href="#booking" onclick="smoothNav(event, 'booking'); setBookingFormat('in-person');" class="inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:underline">
-            Choose in-person Toronto session &rarr;
-          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOKING ============ -->
+    <section class="section section-wash" id="booking">
+      <div class="container">
+        <div class="section-head center">
+          <h2>Book your free 15-minute intro call</h2>
+          <p>No cost, no pressure. We’ll talk about your goals and pick the right way to start.</p>
         </div>
 
-        <!-- Online Global -->
-        <div class="bg-white p-8 sm:p-10 rounded-3xl border border-brand-border minimal-shadow relative overflow-hidden">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue-light text-brand-blue text-xs font-bold uppercase tracking-wider mb-6">
-            💻 1-on-1 Virtual Call
+        <div class="booking-card">
+          <div class="booking-col">
+            <h3 class="step-title">Pick a day and time</h3>
+            <div class="cal-head">
+              <span id="cal-month"></span>
+              <span class="cal-tz">Toronto time</span>
+            </div>
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+            </div>
+            <div class="cal-grid" id="cal-grid" role="group" aria-label="Available days"></div>
+
+            <p class="slot-label" id="slot-label"></p>
+            <div class="slots" id="slots" role="group" aria-label="Available times"></div>
           </div>
-          <h3 class="text-2xl font-extrabold text-brand-dark mb-4">Worldwide Online Mentorship</h3>
-          <p class="text-brand-muted text-sm sm:text-base leading-relaxed mb-6">
-            High-definition video lessons via Google Meet or Zoom. Enjoy screen-shared visual notes, live transcriptions, and interactive whiteboard drills from anywhere.
-          </p>
-          <ul class="space-y-3 text-sm text-brand-dark/90 font-medium mb-8">
-            <li class="flex items-center gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
-              Flexible scheduling across EST, PST, GMT &amp; European timezones
-            </li>
-            <li class="flex items-center gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
-              Real-time shared Google Doc / Notion notes updated during class
-            </li>
-            <li class="flex items-center gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
-              Voice note support on WhatsApp between sessions
-            </li>
-          </ul>
-          <a href="#booking" onclick="smoothNav(event, 'booking'); setBookingFormat('online');" class="inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:underline">
-            Choose online virtual session &rarr;
-          </a>
-        </div>
-      </div>
 
-    </div>
-  </section>
-
-  <section id="pricing" class="py-20 md:py-28 bg-white border-y border-brand-border/60">
-    <div class="max-w-5xl mx-auto px-6">
-      
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="font-script text-brand-blue text-4xl sm:text-5xl block mb-2">Tailored mentorship</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
-          Clear, simple investment
-        </h2>
-        <p class="text-brand-muted text-base sm:text-lg mt-3 font-normal">
-          All packages apply to both Online and In-Person Toronto sessions. No hidden fees or locked contracts.
-        </p>
-      </div>
-
-      <div class="space-y-6">
-        <!-- Tier 1: Drop-In Trial -->
-        <div class="bg-white p-8 sm:p-10 rounded-3xl border border-brand-border minimal-shadow minimal-card-hover transition-all">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            
-            <!-- Left Column -->
-            <div class="md:col-span-6 flex flex-col justify-between">
-              <div>
-                <h3 class="text-2xl font-bold text-brand-dark mb-3">Drop-In Trial</h3>
-                
-                <div class="flex items-baseline gap-2.5 mb-4">
-                  <span class="text-4xl sm:text-5xl font-black text-brand-dark tracking-tight">$35</span>
-                  <span class="text-xs sm:text-sm font-medium text-brand-muted">per 30-min session</span>
+          <div class="booking-col">
+            <h3 class="step-title">Tell David about you</h3>
+            <form id="booking-form" class="form" novalidate>
+              <fieldset class="field">
+                <legend>Where would you like to meet?</legend>
+                <div class="toggle">
+                  <button type="button" class="toggle-btn" data-format-btn="online" aria-pressed="true">Online (Google Meet)</button>
+                  <button type="button" class="toggle-btn" data-format-btn="in-person" aria-pressed="false">In person (Toronto)</button>
                 </div>
-                
-                <p class="text-brand-muted text-sm leading-relaxed mb-6 max-w-sm">
-                  Assess your current level, discuss your personal goals, and experience the conversational dynamic firsthand.
-                </p>
+              </fieldset>
+
+              <div class="field" id="neighborhood-field" hidden>
+                <label for="input-neighborhood">Preferred Toronto neighborhood</label>
+                <input type="text" id="input-neighborhood" placeholder="Queen West, Yorkville, Bloor West…" />
               </div>
 
-              <div>
-                <a 
-                  href="#booking" 
-                  onclick="smoothNav(event, 'booking')" 
-                  class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-dark text-brand-dark text-xs sm:text-sm font-bold hover:bg-brand-dark hover:text-white transition-all group"
-                >
-                  <span>Book trial session</span>
-                  <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Right Column -->
-            <div class="md:col-span-6 md:pl-6 md:border-l md:border-brand-border/60">
-              <h4 class="text-xs sm:text-sm font-bold text-brand-dark uppercase tracking-wider mb-4">What's included</h4>
-              <ul class="space-y-3.5 text-xs sm:text-sm text-brand-dark font-medium">
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-dark text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>Personalized Spanish level diagnostic &amp; live feedback</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-dark text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>Goal mapping and custom conversation roadmap</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-dark text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>Choice of Google Meet or Toronto cafe spot</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-dark text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>Zero ongoing commitment required</span>
-                </li>
-              </ul>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Tier 2: 5-Class Accelerator -->
-        <div class="bg-white p-8 sm:p-10 rounded-3xl border border-brand-border minimal-shadow minimal-card-hover transition-all">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            
-            <!-- Left Column -->
-            <div class="md:col-span-6 flex flex-col justify-between">
-              <div>
-                <h3 class="text-2xl font-bold text-brand-dark mb-3">5-Class Accelerator</h3>
-                
-                <div class="flex items-baseline gap-2.5 mb-4">
-                  <span class="text-4xl sm:text-5xl font-black text-brand-dark tracking-tight">$275</span>
-                  <span class="text-xs sm:text-sm font-medium text-brand-muted">per 5-class pack</span>
-                </div>
-                
-                <p class="text-brand-muted text-sm leading-relaxed mb-6 max-w-sm">
-                  Targeted sprint for upcoming travels, relocations, or specific conversational milestones.
-                </p>
+              <div class="field">
+                <label for="input-name">Full name</label>
+                <input type="text" id="input-name" autocomplete="name" required placeholder="Jane Doe" />
               </div>
 
-              <div>
-                <a 
-                  href="#booking" 
-                  onclick="smoothNav(event, 'booking')" 
-                  class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-brand-dark text-brand-dark text-xs sm:text-sm font-bold hover:bg-brand-dark hover:text-white transition-all group"
-                >
-                  <span>Get 5-class pack</span>
-                  <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Right Column -->
-            <div class="md:col-span-6 md:pl-6 md:border-l md:border-brand-border/60">
-              <h4 class="text-xs sm:text-sm font-bold text-brand-dark uppercase tracking-wider mb-4">What's included</h4>
-              <ul class="space-y-3.5 text-xs sm:text-sm text-brand-dark font-medium">
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-dark text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>5 x 50-minute private 1-on-1 sessions</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-dark text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>Travel survival, ordering &amp; regional slang guides</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-dark text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>Custom visual vocabulary one-pagers after every class</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-dark text-white flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>Valid for 3 months with flexible scheduling</span>
-                </li>
-              </ul>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Tier 3: Monthly Immersion (Highlighted Card) -->
-        <div class="bg-brand-dark text-white p-8 sm:p-10 rounded-3xl border-2 border-brand-blue shadow-xl relative overflow-hidden transition-all">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
-            
-            <!-- Left Column -->
-            <div class="md:col-span-6 flex flex-col justify-between">
-              <div>
-                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-brand-blue text-white text-[10px] font-extrabold uppercase tracking-widest mb-3">
-                  ★ Most Popular ★
-                </div>
-                
-                <h3 class="text-2xl font-bold text-white mb-3">Monthly Immersion</h3>
-                
-                <div class="flex items-baseline gap-2.5 mb-4">
-                  <span class="text-4xl sm:text-5xl font-black text-white tracking-tight">$420</span>
-                  <span class="text-xs sm:text-sm font-medium text-white/70">per month</span>
-                </div>
-                
-                <p class="text-white/80 text-sm leading-relaxed mb-6 max-w-sm">
-                  2 private sessions per week for steady, natural conversational fluency and rapid retention.
-                </p>
+              <div class="field">
+                <label for="input-email">Email</label>
+                <input type="email" id="input-email" autocomplete="email" required placeholder="jane@example.com" />
               </div>
 
-              <div>
-                <a 
-                  href="#booking" 
-                  onclick="smoothNav(event, 'booking')" 
-                  class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-brand-blue text-white text-xs sm:text-sm font-bold hover:bg-brand-blue/90 shadow-md transition-all group"
-                >
-                  <span>Join monthly mentorship</span>
-                  <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-                </a>
+              <div class="field">
+                <label for="input-level">Your Spanish right now</label>
+                <select id="input-level">
+                  <option value="Complete Beginner">Complete beginner, a few words at most</option>
+                  <option value="Intermediate" selected>Intermediate, I read well but hesitate to speak</option>
+                  <option value="Advanced / Conversational">Advanced, polishing accent, slang and work Spanish</option>
+                </select>
               </div>
-            </div>
 
-            <!-- Right Column -->
-            <div class="md:col-span-6 md:pl-6 md:border-l md:border-white/15">
-              <h4 class="text-xs sm:text-sm font-bold text-brand-sky uppercase tracking-wider mb-4">What's included</h4>
-              <ul class="space-y-3.5 text-xs sm:text-sm text-white/90 font-medium">
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-sky text-brand-dark flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>8 x 50-minute private 1-on-1 sessions</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-sky text-brand-dark flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>Choice of in-person Toronto or virtual worldwide</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-sky text-brand-dark flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>Direct WhatsApp voice note coaching between lessons</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-sky text-brand-dark flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>Personal Notion workspace &amp; designer visual cheat-sheets</span>
-                </li>
-                <li class="flex items-center gap-3">
-                  <span class="w-5 h-5 rounded-full bg-brand-sky text-brand-dark flex items-center justify-center text-[10px] font-bold flex-shrink-0">✓</span>
-                  <span>Priority rescheduling and flexible time slot holds</span>
-                </li>
-              </ul>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="about" class="py-20 md:py-28 bg-brand-canvas">
-    <div class="max-w-5xl mx-auto px-6">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-        
-        <div class="md:col-span-5 text-center">
-          <div class="relative inline-block">
-            <div class="relative block w-60 h-72 sm:w-72 sm:h-84 rounded-3xl overflow-hidden border-2 border-brand-border minimal-shadow mx-auto bg-brand-surface">
-              <img 
-                id="portrait-img"
-                src="IMG_7593.JPG" 
-                alt="David - Charla con David" 
-                class="w-full h-full object-cover"
-                onerror="this.onerror=null; this.src='david.jpg';"
-              />
-            </div>
-
-            <!-- Decorative Star -->
-            <div class="absolute -bottom-4 -right-4 w-12 text-brand-blue pointer-events-none">
-              <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8">
-                <polygon points="50,5 64,36 98,38 72,61 80,95 50,77 20,95 28,61 2,38 36,36" />
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <div class="md:col-span-7">
-          <span class="font-script text-brand-blue text-4xl sm:text-5xl block mb-2">Behind the brand</span>
-          <h2 class="text-3xl font-extrabold text-brand-dark tracking-tight mb-4">
-            Hi, I’m David.
-          </h2>
-          <p class="text-brand-muted text-base leading-relaxed mb-4">
-            I’m a graphic designer and educator living between English and Spanish. I started <span class="font-semibold text-brand-dark">Charla con David</span> because I watched friends spend months memorizing flashcards without ever feeling brave enough to order a coffee in Spanish.
-          </p>
-          <p class="text-brand-muted text-base leading-relaxed mb-6">
-            My teaching philosophy is simple: we learn through real human connection, cultural nuance, and clear visual systems. Whether we meet over a flat white in Toronto or on a video call from across the world, my goal is to give you genuine confidence.
-          </p>
-
-          <!-- Minimalist 3 Pills in One Single Continuous Row -->
-          <div class="pt-5 border-t border-brand-border/60">
-            <div class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto pb-1 flex-nowrap">
-              
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-brand-border text-brand-dark text-[11px] font-bold tracking-tight whitespace-nowrap shadow-sm flex-shrink-0">
-                <svg class="w-3.5 h-3.5 text-brand-blue flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-                TORONTO, ONTARIO
-              </span>
-
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-brand-border text-brand-dark text-[11px] font-bold tracking-tight whitespace-nowrap shadow-sm flex-shrink-0">
-                <svg class="w-3.5 h-3.5 text-brand-blue flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
-                </svg>
-                DESIGNER &amp; MENTOR
-              </span>
-
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-brand-border text-brand-dark text-[11px] font-bold tracking-tight whitespace-nowrap shadow-sm flex-shrink-0">
-                <svg class="w-3.5 h-3.5 text-brand-blue flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"></path>
-                </svg>
-                ESPRESSO ENTHUSIAST
-              </span>
-
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="booking" class="py-20 md:py-28 bg-white border-t border-brand-border/60">
-    <div class="max-w-5xl mx-auto px-6">
-      
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="font-script text-brand-blue text-4xl sm:text-5xl block mb-2">Let’s begin</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
-          Book your 15-min intro call
-        </h2>
-        <p class="text-brand-muted text-base mt-2">
-          Complimentary, zero pressure. We’ll discuss your goals and choose the ideal learning path.
-        </p>
-      </div>
-
-      <div class="bg-brand-card rounded-3xl border border-brand-border p-8 sm:p-12 minimal-shadow grid grid-cols-1 lg:grid-cols-12 gap-10">
-        
-        <!-- Interactive Date & Slot Picker -->
-        <div class="lg:col-span-6">
-          <h3 class="text-lg font-bold text-brand-dark mb-4">1. Choose Date &amp; Time</h3>
-          
-          <!-- Month Bar -->
-          <div class="bg-white p-4 rounded-2xl border border-brand-border mb-4 flex items-center justify-between text-sm font-bold">
-            <span>October 2026</span>
-            <span class="text-xs text-brand-blue font-semibold">Toronto Time (EDT)</span>
-          </div>
-
-          <!-- Calendar Days Grid -->
-          <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-bold mb-3">
-            <span class="text-brand-muted py-1">Mo</span>
-            <span class="text-brand-muted py-1">Tu</span>
-            <span class="text-brand-muted py-1">We</span>
-            <span class="text-brand-muted py-1">Th</span>
-            <span class="text-brand-muted py-1">Fr</span>
-            <span class="text-brand-blue py-1">Sa</span>
-            <span class="text-brand-blue py-1">Su</span>
-
-            <button type="button" onclick="selectDate(this, 'Mon, Oct 5', false)" class="cal-day py-2.5 rounded-xl border border-transparent hover:bg-brand-blue-light transition-colors">5</button>
-            <button type="button" onclick="selectDate(this, 'Tue, Oct 6', false)" class="cal-day py-2.5 rounded-xl border border-transparent hover:bg-brand-blue-light transition-colors">6</button>
-            <button type="button" onclick="selectDate(this, 'Wed, Oct 7', false)" class="cal-day py-2.5 rounded-xl bg-brand-blue text-white font-extrabold shadow-sm">7</button>
-            <button type="button" onclick="selectDate(this, 'Thu, Oct 8', false)" class="cal-day py-2.5 rounded-xl border border-transparent hover:bg-brand-blue-light transition-colors">8</button>
-            <button type="button" onclick="selectDate(this, 'Fri, Oct 9', false)" class="cal-day py-2.5 rounded-xl border border-transparent hover:bg-brand-blue-light transition-colors">9</button>
-            <button type="button" onclick="selectDate(this, 'Sat, Oct 10', true)" class="cal-day py-2.5 rounded-xl border border-brand-blue/30 bg-brand-blue-light/50 text-brand-blue font-bold hover:bg-brand-blue hover:text-white transition-colors">10</button>
-            <button type="button" onclick="selectDate(this, 'Sun, Oct 11', true)" class="cal-day py-2.5 rounded-xl border border-brand-blue/30 bg-brand-blue-light/50 text-brand-blue font-bold hover:bg-brand-blue hover:text-white transition-colors">11</button>
-          </div>
-
-          <!-- Schedule category indicator -->
-          <div class="flex items-center justify-between text-xs font-semibold text-brand-muted mb-2 px-1">
-            <span id="slot-category-label">Available Evening Slots (After 4:00 PM)</span>
-            <span class="text-[11px] text-brand-blue font-bold">15 min call</span>
-          </div>
-
-          <!-- Slot list (Evening slots after 4:00 PM) -->
-          <div id="slots-container" class="space-y-2">
-            <button type="button" onclick="selectSlot(this, '04:30 PM EDT')" class="slot-pill w-full py-2.5 px-4 rounded-xl border-2 border-brand-blue bg-brand-blue text-white text-xs font-bold transition-all text-left flex justify-between items-center">
-              <span>04:30 PM &ndash; 04:45 PM EDT</span>
-              <span class="text-[10px] uppercase font-semibold text-white">Available</span>
-            </button>
-            <button type="button" onclick="selectSlot(this, '05:30 PM EDT')" class="slot-pill w-full py-2.5 px-4 rounded-xl border border-brand-border bg-white text-brand-dark text-xs font-bold hover:border-brand-blue transition-all text-left flex justify-between items-center">
-              <span>05:30 PM &ndash; 05:45 PM EDT</span>
-              <span class="text-[10px] uppercase font-semibold text-brand-muted">Available</span>
-            </button>
-            <button type="button" onclick="selectSlot(this, '06:30 PM EDT')" class="slot-pill w-full py-2.5 px-4 rounded-xl border border-brand-border bg-white text-brand-dark text-xs font-bold hover:border-brand-blue transition-all text-left flex justify-between items-center">
-              <span>06:30 PM &ndash; 06:45 PM EDT</span>
-              <span class="text-[10px] uppercase font-semibold text-brand-muted">Available</span>
-            </button>
-            <button type="button" onclick="selectSlot(this, '07:15 PM EDT')" class="slot-pill w-full py-2.5 px-4 rounded-xl border border-brand-border bg-white text-brand-dark text-xs font-bold hover:border-brand-blue transition-all text-left flex justify-between items-center">
-              <span>07:15 PM &ndash; 07:30 PM EDT</span>
-              <span class="text-[10px] uppercase font-semibold text-brand-muted">Available</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Form fields -->
-        <div class="lg:col-span-6">
-          <h3 class="text-lg font-bold text-brand-dark mb-4">2. Your Details</h3>
-          
-          <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
-            
-            <!-- Format selector -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-1.5">Session Format Preference</label>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="fmt-online" onclick="setBookingFormat('online')" class="py-2 px-3 rounded-xl border-2 border-brand-blue bg-brand-blue-light text-brand-blue text-xs font-bold text-center transition-all">
-                  💻 Online (Google Meet)
-                </button>
-                <button type="button" id="fmt-inperson" onclick="setBookingFormat('in-person')" class="py-2 px-3 rounded-xl border border-brand-border bg-white text-brand-dark text-xs font-bold text-center hover:border-brand-blue transition-all">
-                  ☕ In-Person (Toronto)
-                </button>
+              <div class="field">
+                <label for="input-package">Interested in</label>
+                <select id="input-package">
+                  <option value="Not sure yet" selected>Not sure yet</option>
+                  <option value="Drop-in trial">Drop-in trial ($35)</option>
+                  <option value="5-class accelerator">5-class accelerator ($275)</option>
+                  <option value="Monthly immersion">Monthly immersion ($420/month)</option>
+                </select>
               </div>
-            </div>
 
-            <!-- Toronto Neighborhood Note (Visible when in-person) -->
-            <div id="toronto-note" class="hidden">
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-1">Preferred Toronto Neighborhood</label>
-              <input type="text" id="input-neighborhood" class="w-full px-4 py-2.5 rounded-xl border border-brand-border text-sm focus:outline-none focus:border-brand-blue bg-white" placeholder="e.g. Queen West, Downtown, Yorkville, Bloor West" />
-            </div>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
 
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-1">Full Name</label>
-              <input type="text" id="input-name" required class="w-full px-4 py-2.5 rounded-xl border border-brand-border text-sm focus:outline-none focus:border-brand-blue bg-white" placeholder="Jane Doe" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-1">Email Address</label>
-              <input type="email" id="input-email" required class="w-full px-4 py-2.5 rounded-xl border border-brand-border text-sm focus:outline-none focus:border-brand-blue bg-white" placeholder="jane@example.com" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-1">Current Spanish Level</label>
-              <select id="input-level" class="w-full px-4 py-2.5 rounded-xl border border-brand-border text-sm focus:outline-none focus:border-brand-blue bg-white">
-                <option value="Complete Beginner">Complete Beginner (Zero to few phrases)</option>
-                <option value="Intermediate" selected>Intermediate (I read well, but hesitate to speak)</option>
-                <option value="Advanced / Conversational">Advanced (Polishing accent, slang &amp; professional fluency)</option>
-              </select>
-            </div>
-
-            <button id="booking-submit-btn" type="submit" class="w-full py-4 rounded-full bg-brand-blue text-white text-sm font-bold shadow-md hover:bg-brand-blue/90 transition-all hover:scale-[1.01] active:scale-[0.99] mt-2 flex items-center justify-center gap-2">
-              <span id="booking-submit-spinner" class="hidden w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-              <span id="booking-submit-text">Confirm 15-Minute Intro Call &rarr;</span>
-            </button>
-          </form>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <section id="faq" class="py-20 md:py-28 bg-brand-canvas">
-    <div class="max-w-4xl mx-auto px-6">
-      
-      <div class="text-center mb-16">
-        <span class="font-script text-brand-blue text-4xl sm:text-5xl block mb-2">Common questions</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
-          Everything you need to know
-        </h2>
-      </div>
-
-      <div class="space-y-4">
-        <!-- Item 1 -->
-        <div class="bg-white p-6 rounded-2xl border border-brand-border minimal-shadow">
-          <h3 class="text-lg font-bold text-brand-dark mb-2">How do in-person sessions in Toronto work?</h3>
-          <p class="text-brand-muted text-sm leading-relaxed">
-            We meet at selected quiet, design-forward coffee shops or private studio workspaces across downtown Toronto (popular spots include Queen West, Ossington, Financial District, and Yorkville). Your coffee or tea is included in private packages!
-          </p>
-        </div>
-
-        <!-- Item 2 -->
-        <div class="bg-white p-6 rounded-2xl border border-brand-border minimal-shadow">
-          <h3 class="text-lg font-bold text-brand-dark mb-2">What if I have never spoken a single word of Spanish?</h3>
-          <p class="text-brand-muted text-sm leading-relaxed">
-            You are completely welcome! Beginner sessions are warm, patient, and judgment-free. We use visual diagrams, English anchor words, and real situational prompts so you never feel lost.
-          </p>
-        </div>
-
-        <!-- Item 3 -->
-        <div class="bg-white p-6 rounded-2xl border border-brand-border minimal-shadow">
-          <h3 class="text-lg font-bold text-brand-dark mb-2">What is your cancellation and rescheduling policy?</h3>
-          <p class="text-brand-muted text-sm leading-relaxed">
-            Life happens. We offer free rescheduling with 24 hours notice so we can offer your slot to another student.
-          </p>
-        </div>
-
-        <!-- Item 4 -->
-        <div class="bg-white p-6 rounded-2xl border border-brand-border minimal-shadow">
-          <h3 class="text-lg font-bold text-brand-dark mb-2">Which dialect or accent do you teach?</h3>
-          <p class="text-brand-muted text-sm leading-relaxed">
-            We focus on clean, universal Latin American Spanish that is effortlessly understood anywhere in the Spanish-speaking world, with tailored colloquial deep-dives into Colombian, Mexican, Argentine, or Castilian Spanish depending on your destination.
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <footer class="bg-brand-dark text-white py-16 border-t border-brand-blue/30">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-12 border-b border-white/10">
-        
-        <!-- Logo Text -->
-        <div class="flex items-center gap-3">
-          <div class="flex flex-col">
-            <span class="text-xl font-extrabold tracking-tight text-white">CHARLA CON DAVID</span>
-            <span class="text-[10px] font-bold tracking-[0.25em] text-brand-sky uppercase">Spanish Tutoring &bull; Toronto &amp; Online</span>
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-btn">
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="submit-text">Request my intro call</span>
+              </button>
+              <p class="form-note" id="selection-summary" aria-live="polite"></p>
+            </form>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Quick Links -->
-        <div class="flex items-center gap-6 text-sm text-white/70">
-          <a href="#method" onclick="smoothNav(event, 'method')" class="hover:text-white transition-colors">The Method</a>
-          <a href="#formats" onclick="smoothNav(event, 'formats')" class="hover:text-white transition-colors">Toronto In-Person</a>
-          <a href="#pricing" onclick="smoothNav(event, 'pricing')" class="hover:text-white transition-colors">Packages</a>
-          <a href="#booking" onclick="smoothNav(event, 'booking')" class="hover:text-white transition-colors">Book Intro</a>
+    <!-- ============ FAQ ============ -->
+    <section class="section section-white" id="faq">
+      <div class="container narrow">
+        <div class="section-head center">
+          <h2>Questions people ask</h2>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>How do in-person sessions in Toronto work?</summary>
+            <p>We meet at quiet, well-designed coffee shops or private studio spaces downtown. Popular spots are Queen West, Ossington, the Financial District and Yorkville. Your coffee or tea is included with private packages.</p>
+          </details>
+          <details>
+            <summary>I’ve never spoken a word of Spanish. Is that okay?</summary>
+            <p>Absolutely. Beginner sessions are patient and judgment-free. We use visual diagrams, English anchor words and real situations so you never feel lost.</p>
+          </details>
+          <details>
+            <summary>What if I need to cancel or reschedule?</summary>
+            <p>Life happens. Rescheduling is free with 24 hours’ notice, so the slot can go to another student.</p>
+          </details>
+          <details>
+            <summary>Which accent or dialect do you teach?</summary>
+            <p>A clear, neutral Latin American Spanish that’s understood everywhere, with deep dives into Colombian, Mexican, Argentine or Castilian Spanish depending on where you’re headed.</p>
+          </details>
         </div>
       </div>
+    </section>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
-        <p>&copy; 2026 Charla con David. All rights reserved.</p>
-        <p class="font-script text-brand-sky text-2xl">Natural conversations, zero textbook boredom.</p>
-      </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img class="footer-logo" src="assets/img/logo.png" alt="Charla con David, Spanish Tutoring" width="1448" height="1239" loading="lazy" />
+      <p class="footer-tagline">Natural conversations, zero textbook boredom.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#method">The method</a>
+        <a href="#formats">Online &amp; in person</a>
+        <a href="#pricing">Packages</a>
+        <a href="#booking">Book an intro</a>
+      </nav>
+      <p class="footer-legal">&copy; <span id="year">2026</span> Charla con David. Toronto and online.</p>
     </div>
   </footer>
 
-  <!-- Booking Confirmation Modal -->
-  <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/70 backdrop-blur-sm hidden">
-    <div class="bg-white rounded-3xl max-w-md w-full p-8 border border-brand-border text-center shadow-2xl relative">
-      <div class="w-16 h-16 rounded-full bg-brand-blue-light text-brand-blue flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
-        ✓
+  <!-- ============ CONFIRMATION ============ -->
+  <dialog class="modal" id="success-modal" aria-labelledby="modal-title">
+    <div class="modal-bubble">
+      <h3 id="modal-title" class="script-title">¡Nos vemos pronto!</h3>
+      <p>Thanks, <strong id="modal-name"></strong>. Your request is in for:</p>
+      <div class="modal-slot">
+        <strong id="modal-datetime"></strong>
+        <span id="modal-format"></span>
       </div>
-      <h3 class="text-2xl font-extrabold text-brand-dark mb-2">¡Nos vemos pronto!</h3>
-      <p class="text-brand-muted text-sm leading-relaxed mb-6">
-        Thank you, <span id="modal-name" class="font-bold text-brand-dark"></span>! Your intro call is provisionally confirmed for:
-      </p>
-      <div class="bg-brand-canvas p-4 rounded-2xl border border-brand-border mb-6 text-sm font-semibold text-brand-dark">
-        <div id="modal-datetime" class="text-brand-blue font-bold"></div>
-        <div id="modal-format" class="text-xs text-brand-muted mt-1"></div>
-      </div>
-      <p class="text-xs text-brand-muted mb-6">
-        A calendar invitation with the details has been sent to <span id="modal-email" class="font-semibold text-brand-dark"></span>.
-      </p>
-      <button onclick="closeModal()" class="w-full py-3 rounded-full bg-brand-dark text-white text-xs font-bold hover:bg-brand-dark/90 transition-all">
-        Close Window
-      </button>
+      <p class="modal-small">David will confirm by email at <strong id="modal-email"></strong>, usually within 24 hours.</p>
+      <button type="button" class="btn btn-ink btn-block" id="modal-close">Close</button>
     </div>
-  </div>
+  </dialog>
 
-  <script>
-    // State
-    let selectedDate = 'Wed, Oct 7';
-    let selectedTime = '04:30 PM EDT';
-    let selectedFormat = 'online';
-    let isWeekend = false;
-    const tutorNotificationEmail = 'casdavid@gmail.com';
-
-    // Horarios: Entre semana después de las 4 PM | Fines de semana desde las 10 AM
-    const scheduleSlots = {
-      weekday: [
-        { start: '04:30 PM', end: '04:45 PM', full: '04:30 PM EDT' },
-        { start: '05:30 PM', end: '05:45 PM', full: '05:30 PM EDT' },
-        { start: '06:30 PM', end: '06:45 PM', full: '06:30 PM EDT' },
-        { start: '07:15 PM', end: '07:30 PM', full: '07:15 PM EDT' }
-      ],
-      weekend: [
-        { start: '10:00 AM', end: '10:15 AM', full: '10:00 AM EDT' },
-        { start: '11:30 AM', end: '11:45 AM', full: '11:30 AM EDT' },
-        { start: '01:30 PM', end: '01:45 PM', full: '01:30 PM EDT' },
-        { start: '03:30 PM', end: '03:45 PM', full: '03:30 PM EDT' }
-      ]
-    };
-
-    function renderSlots(weekendMode) {
-      isWeekend = weekendMode;
-      const container = document.getElementById('slots-container');
-      const label = document.getElementById('slot-category-label');
-      if (!container) return;
-
-      const slots = weekendMode ? scheduleSlots.weekend : scheduleSlots.weekday;
-      
-      if (label) {
-        label.textContent = weekendMode 
-          ? 'Available Weekend Slots (From 10:00 AM)' 
-          : 'Available Evening Slots (After 4:00 PM)';
-      }
-
-      selectedTime = slots[0].full;
-
-      container.innerHTML = slots.map((s, index) => {
-        const isSelected = index === 0;
-        const borderClass = isSelected ? 'border-2 border-brand-blue bg-brand-blue text-white' : 'border border-brand-border bg-white text-brand-dark hover:border-brand-blue';
-        const badgeClass = isSelected ? 'text-white' : 'text-brand-muted';
-
-        return `
-          <button 
-            type="button" 
-            onclick="selectSlot(this, '${s.full}')" 
-            class="slot-pill w-full py-2.5 px-4 rounded-xl ${borderClass} text-xs font-bold transition-all text-left flex justify-between items-center"
-          >
-            <span>${s.start} &ndash; ${s.end} EDT</span>
-            <span class="text-[10px] uppercase font-semibold ${badgeClass}">Available</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function smoothNav(event, sectionId) {
-      if (event) event.preventDefault();
-      const target = document.getElementById(sectionId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    function selectDate(btn, dateStr, weekend = false) {
-      document.querySelectorAll('.cal-day').forEach(d => {
-        d.classList.remove('bg-brand-blue', 'text-white', 'font-extrabold', 'shadow-sm');
-        d.classList.add('hover:bg-brand-blue-light');
-      });
-      btn.classList.add('bg-brand-blue', 'text-white', 'font-extrabold', 'shadow-sm');
-      btn.classList.remove('hover:bg-brand-blue-light');
-      selectedDate = dateStr;
-      
-      renderSlots(weekend);
-    }
-
-    function selectSlot(btn, timeStr) {
-      document.querySelectorAll('.slot-pill').forEach(s => {
-        s.classList.remove('border-2', 'border-brand-blue', 'bg-brand-blue', 'text-white');
-        s.classList.add('border', 'border-brand-border', 'bg-white', 'text-brand-dark');
-        const badge = s.querySelector('span:last-child');
-        if (badge) badge.className = 'text-[10px] uppercase font-semibold text-brand-muted';
-      });
-      btn.classList.add('border-2', 'border-brand-blue', 'bg-brand-blue', 'text-white');
-      btn.classList.remove('border', 'border-brand-border', 'bg-white', 'text-brand-dark');
-      const badge = btn.querySelector('span:last-child');
-      if (badge) badge.className = 'text-[10px] uppercase font-semibold text-white';
-      selectedTime = timeStr;
-    }
-
-    function setBookingFormat(format) {
-      selectedFormat = format;
-      const btnOnline = document.getElementById('fmt-online');
-      const btnInPerson = document.getElementById('fmt-inperson');
-      const noteToronto = document.getElementById('toronto-note');
-
-      if (format === 'in-person') {
-        btnInPerson.className = 'py-2 px-3 rounded-xl border-2 border-brand-blue bg-brand-blue-light text-brand-blue text-xs font-bold text-center transition-all';
-        btnOnline.className = 'py-2 px-3 rounded-xl border border-brand-border bg-white text-brand-dark text-xs font-bold text-center hover:border-brand-blue transition-all';
-        if (noteToronto) noteToronto.classList.remove('hidden');
-      } else {
-        btnOnline.className = 'py-2 px-3 rounded-xl border-2 border-brand-blue bg-brand-blue-light text-brand-blue text-xs font-bold text-center transition-all';
-        btnInPerson.className = 'py-2 px-3 rounded-xl border border-brand-border bg-white text-brand-dark text-xs font-bold text-center hover:border-brand-blue transition-all';
-        if (noteToronto) noteToronto.classList.add('hidden');
-      }
-    }
-
-    async function handleBookingSubmit(event) {
-      event.preventDefault();
-      
-      const name = document.getElementById('input-name').value.trim();
-      const email = document.getElementById('input-email').value.trim();
-      const level = document.getElementById('input-level').value;
-      const neighborhood = document.getElementById('input-neighborhood') ? document.getElementById('input-neighborhood').value.trim() : '';
-
-      const submitBtn = document.getElementById('booking-submit-btn');
-      const submitText = document.getElementById('booking-submit-text');
-      const submitSpinner = document.getElementById('booking-submit-spinner');
-
-      if (submitBtn) submitBtn.disabled = true;
-      if (submitText) submitText.textContent = 'Enviando reserva a David...';
-      if (submitSpinner) submitSpinner.classList.remove('hidden');
-
-      const formatDescription = selectedFormat === 'in-person' 
-        ? `In-Person Toronto ${neighborhood ? '(' + neighborhood + ')' : '(Downtown / Cafe)'}` 
-        : 'Online 1-on-1 (Google Meet)';
-
-      const emailPayload = {
-        _subject: `📅 ¡Nueva reserva de Intro Call! - ${name} (${selectedDate}, ${selectedTime})`,
-        _template: 'table',
-        _captcha: 'false',
-        Estudiante: name,
-        Email_Estudiante: email,
-        Fecha_y_Hora: `${selectedDate} at ${selectedTime}`,
-        Modalidad: formatDescription,
-        Barrio_Toronto: selectedFormat === 'in-person' ? (neighborhood || 'Por acordar') : 'N/A (Virtual)',
-        Nivel_Espanol: level,
-        Mensaje: `El estudiante ${name} ha agendado una llamada introductoria gratuita de 15 minutos.`
-      };
-
-      try {
-        await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(tutorNotificationEmail)}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(emailPayload)
-        });
-      } catch (error) {
-        console.warn('Booking dispatched:', error);
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-        if (submitText) submitText.innerHTML = 'Confirm 15-Minute Intro Call &rarr;';
-        if (submitSpinner) submitSpinner.classList.add('hidden');
-
-        document.getElementById('modal-name').textContent = name;
-        document.getElementById('modal-email').textContent = email;
-        document.getElementById('modal-datetime').textContent = `${selectedDate} at ${selectedTime}`;
-        document.getElementById('modal-format').textContent = selectedFormat === 'in-person' 
-          ? `☕ In-Person Toronto ${neighborhood ? '(' + neighborhood + ')' : '(Downtown / Cafe)'}` 
-          : '💻 Online 1-on-1 (Google Meet link will be provided)';
-
-        document.getElementById('success-modal').classList.remove('hidden');
-      }
-    }
-
-    function closeModal() {
-      document.getElementById('success-modal').classList.add('hidden');
-    }
-
-    // Toggle for "How we actually learn" cards without the right arrow
-    function toggleMethodCard(cardNumber) {
-      const detail = document.getElementById(`method-detail-${cardNumber}`);
-      const btnText = document.getElementById(`method-btn-text-${cardNumber}`);
-      const btn = document.getElementById(`method-btn-${cardNumber}`);
-      if (!detail || !btnText) return;
-
-      const titles = {
-        1: 'Contextual Immersion',
-        2: 'Custom Study Kits',
-        3: 'Real Colloquial Spanish'
-      };
-
-      const isHidden = detail.classList.contains('hidden');
-
-      if (isHidden) {
-        detail.classList.remove('hidden');
-        btnText.innerHTML = `${titles[cardNumber]} &bull; Close details`;
-        if (btn) {
-          const arrow = btn.querySelector('span:last-child');
-          if (arrow) arrow.textContent = '↑';
-        }
-      } else {
-        detail.classList.add('hidden');
-        btnText.innerHTML = `${titles[cardNumber]}`;
-        if (btn) {
-          const arrow = btn.querySelector('span:last-child');
-          if (arrow) arrow.textContent = '↓';
-        }
-      }
-    }
-
-    function handleLogoError(imgElement, fallbackId) {
-      imgElement.style.display = 'none';
-      const fallback = document.getElementById(fallbackId);
-      if (fallback) {
-        fallback.style.display = fallbackId === 'nav-logo-fallback' ? 'flex' : 'block';
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderSlots(false);
-    });
-  </script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
