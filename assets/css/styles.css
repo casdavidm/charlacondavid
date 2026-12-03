@@ -25,7 +25,7 @@
   --card-r: 10px;
   --lift: 0 28px 40px -24px rgba(0, 30, 120, .45);
   --stroke: 2.5px;
-  --doodle-stroke: 2.6px;
+  --doodle-stroke: 4.4px;
 
   --container: 1140px;
   --gutter: clamp(16px, 4vw, 32px);
@@ -446,7 +446,7 @@ a { color: inherit; }
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   align-items: stretch;
-  padding-top: 72px;
+  padding-top: 120px;
 }
 .plan {
   position: relative;
@@ -484,17 +484,32 @@ a { color: inherit; }
 .plan-featured .per,
 .plan-featured .plan-desc { color: var(--on-blue-muted); }
 .plan-featured .checks { border-color: rgba(255, 255, 255, .35); }
+/* "Most popular" is what the doodle on top of the card is saying:
+   a speech bubble drawn with the same line as the doodles */
 .plan-flag {
   position: absolute;
-  top: -16px;
-  left: 30px;
-  padding: 4px 14px;
-  background: var(--white);
-  color: var(--blue);
-  font-size: 14px;
+  z-index: 3;
+  top: -124px;
+  right: 132px;
+  padding: 24px 30px 36px;
+  color: var(--white);
+  font-size: 16px;
   font-weight: 700;
-  border-radius: 999px;
-  transform: rotate(-3deg);
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: rotate(-5deg);
+}
+.plan-flag span { position: relative; }
+.flag-bubble {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--blue);
+  stroke: var(--blue);
+  stroke-width: var(--doodle-stroke);
+  stroke-linejoin: round;
 }
 
 /* ---------- About ---------- */
@@ -874,7 +889,7 @@ a { color: inherit; }
   .method-grid { grid-template-columns: 1fr; max-width: 540px; margin-inline: auto; gap: 32px; }
   .mcard:nth-child(2) { transform: rotate(1deg); }
   .pricing-grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; gap: 32px; padding-top: 0; }
-  .plan-peek { margin-top: 104px; }
+  .plan-peek { margin-top: 150px; }
   .plan-desc { min-height: 0; }
   .about-photo { max-width: 340px; margin-inline: auto; }
 }
