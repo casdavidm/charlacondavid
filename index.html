@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Charla con David | Spanish Tutoring in Toronto &amp; Online</title>
   <meta name="description" content="Natural conversations, zero textbook boredom. 1-on-1 Spanish tutoring with David, in person in Toronto or online from anywhere." />
-  <meta name="theme-color" content="#0034D3" />
+  <meta name="theme-color" content="#13284A" />
 
   <meta property="og:title" content="Charla con David | Spanish Tutoring" />
   <meta property="og:description" content="Natural conversations, zero textbook boredom. 1-on-1 Spanish in Toronto or online." />
@@ -28,6 +28,15 @@
        --head (the face outline) and --line (hair, eyes, smile). -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
+      <!-- Repaint the (blue) logo PNG in the palette -->
+      <filter id="tint-navy" color-interpolation-filters="sRGB">
+        <feFlood flood-color="#13284A"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="tint-white" color-interpolation-filters="sRGB">
+        <feFlood flood-color="#FFFFFF"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
       <!-- Curly hair, eyes closed, smiling -->
       <symbol id="ch-curls" viewBox="0 0 200 200">
         <path vector-effect="non-scaling-stroke" style="stroke:var(--line)" d="M46 134C32 98 44 58 88 56c-6-20 14-32 30-22 14 9 6 30-10 26-14-4-6-28 14-30 34-4 54 24 50 62-2 16-8 28-16 34"/>
@@ -139,11 +148,11 @@
         <a href="#pricing">Packages</a>
         <a href="#about">About David</a>
         <a href="#faq">FAQ</a>
-        <a href="#booking" class="btn btn-primary nav-cta-mobile">Book a free intro</a>
+        <a href="#booking" class="btn btn-sun nav-cta-mobile">Book a free intro</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#booking" class="btn btn-primary btn-sm header-cta">Book a free intro</a>
+        <a href="#booking" class="btn btn-sun btn-sm header-cta">Book a free intro</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
           <span></span><span></span>
         </button>
@@ -171,7 +180,7 @@
             1-on-1 Spanish for creatives, travelers and busy professionals, online or in person in Toronto. We skip the grammar drills and spend the hour talking, with clear visual notes so it sticks.
           </p>
           <div class="hero-ctas">
-            <a href="#booking" class="btn btn-white btn-lg">Book a free 15-min intro</a>
+            <a href="#booking" class="btn btn-sun btn-lg">Book a free 15-min intro</a>
             <a href="#formats" class="btn btn-ghost btn-ghost-white btn-lg">See how sessions work</a>
           </div>
           <p class="hero-proof"><strong>40+ learners</strong> in Toronto, NYC, London and beyond</p>
@@ -355,7 +364,7 @@
                 <li>Personal Notion workspace and cheat sheets</li>
                 <li>Priority rescheduling and held time slots</li>
               </ul>
-              <a href="#booking" class="btn btn-white" data-package="Monthly immersion">Start monthly sessions</a>
+              <a href="#booking" class="btn btn-sun" data-package="Monthly immersion">Start monthly sessions</a>
             </article>
           </div>
         </div>
@@ -477,7 +486,7 @@
 
               <p class="form-error" id="form-error" role="alert" hidden></p>
 
-              <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-btn">
+              <button type="submit" class="btn btn-sun btn-lg btn-block" id="submit-btn">
                 <span class="spinner" aria-hidden="true"></span>
                 <span class="submit-text">Request my intro call</span>
               </button>
@@ -526,7 +535,7 @@
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <img class="footer-logo" src="assets/img/logo.png" alt="Charla con David, Spanish Tutoring" width="1448" height="1239" loading="lazy" />
+      <span class="footer-brand"><img class="footer-logo" src="assets/img/logo.png" alt="Charla con David, Spanish Tutoring" width="1448" height="1239" loading="lazy" /></span>
       <p class="footer-tagline">Natural conversations, zero textbook boredom.</p>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#method">The method</a>
