@@ -25,6 +25,7 @@
 
   --card-r: 10px;
   --lift: 0 28px 40px -24px rgba(8, 18, 36, .5);
+  --lift-hover: 0 40px 50px -26px rgba(8, 18, 36, .55);
   --stroke: 2.5px;
   --doodle-stroke: 4.4px;
 
@@ -166,7 +167,7 @@ a { color: inherit; }
   gap: 24px;
 }
 /* the logo file is blue (#0034D3); an SVG filter in index.html repaints it */
-.brand img { height: 54px; width: auto; filter: url(#tint-navy); }
+.brand img { height: 46px; width: auto; filter: url(#tint-navy); }
 
 .main-nav { display: flex; align-items: center; gap: 28px; }
 .main-nav a:not(.btn) {
@@ -221,25 +222,14 @@ a { color: inherit; }
   align-items: center;
 }
 
-/* Headline echoes the logo lockup: heavy word, script beneath */
-.hero-title { margin-bottom: 28px; }
-.hero-title-main {
+/* Headline is the logo wordmark, tinted white on navy */
+.hero-title { margin-bottom: 32px; }
+.hero-logo {
   display: block;
-  font-size: clamp(50px, 8vw, 100px);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: .92;
-}
-.hero-title-script {
-  display: block;
-  font-family: var(--script);
-  font-weight: 400;
-  font-size: clamp(44px, 5.6vw, 72px);
-  white-space: nowrap;
-  letter-spacing: 0;
-  line-height: 1;
-  margin-top: -0.02em;
-  margin-left: -0.02em;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  filter: url(#tint-white);
 }
 .hero-lede {
   font-size: clamp(17px, 1.6vw, 20px);
@@ -561,6 +551,16 @@ a { color: inherit; }
 .about-copy .script-title { margin-bottom: 20px; }
 .about-copy p { color: var(--muted); font-size: 18px; margin-bottom: 18px; max-width: 34em; }
 .about-copy p strong { color: var(--navy); }
+.text-link {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--sun);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color .2s;
+}
+.text-link:hover { text-decoration-color: var(--navy); }
 .facts {
   display: flex;
   flex-wrap: wrap;
@@ -640,7 +640,11 @@ a { color: inherit; }
 .cal-weekdays { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
 .cal-weekdays span:nth-child(n+6) { color: var(--navy); }
 
-.booking-col { min-width: 0; }
+/* Both columns stretch to the same height so the time slots and the submit
+   button share one bottom edge; any spare space goes in the middle. */
+.booking-col { min-width: 0; display: flex; flex-direction: column; }
+.booking-col > .form { flex: 1; }
+#selection-summary { margin-top: auto; }
 .cal-day {
   aspect-ratio: 1;
   min-width: 0;
@@ -660,7 +664,7 @@ a { color: inherit; }
 .cal-day[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
 .cal-day.is-empty { visibility: hidden; }
 
-.slot-label { font-size: 14px; font-weight: 600; color: var(--muted); margin: 24px 0 10px; }
+.slot-label { font-size: 14px; font-weight: 600; color: var(--muted); margin: auto 0 10px; padding-top: 24px; }
 .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .slot {
   padding: 12px 14px;
@@ -938,7 +942,7 @@ a { color: inherit; }
 
 @media (max-width: 520px) {
   body { font-size: 16px; }
-  .brand img { height: 46px; }
+  .brand img { height: 38px; }
   .hero-ctas .btn { width: 100%; }
   .mcard { padding: 28px 24px 180px; }
   .mcard .ch { width: 140px; }
@@ -949,6 +953,22 @@ a { color: inherit; }
   .toggle-btn { font-size: 14px; padding: 10px 8px; }
   .faq details p { padding-right: 0; }
   .about-photo .ch-loops { width: 140px; left: -8px; }
+}
+
+/* ---------- Card hover: a gentle lift ----------
+   Uses the individual translate/rotate properties so each card keeps its own tilt. */
+.bcard, .mcard, .format, .plan {
+  transition: translate .35s cubic-bezier(.2, .8, .3, 1), box-shadow .35s ease;
+}
+.bcard .ch, .mcard .ch, .format .ch {
+  transition: rotate .45s cubic-bezier(.3, 1.6, .5, 1);
+}
+@media (hover: hover) {
+  .bcard:hover, .mcard:hover, .format:hover, .plan:hover {
+    translate: 0 -8px;
+    box-shadow: var(--lift-hover);
+  }
+  .bcard:hover .ch, .mcard:hover .ch, .format:hover .ch { rotate: -6deg; }
 }
 
 @media (prefers-reduced-motion: reduce) {
