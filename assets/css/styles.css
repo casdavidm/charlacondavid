@@ -955,6 +955,196 @@ a { color: inherit; }
   .about-photo .ch-loops { width: 140px; left: -8px; }
 }
 
+/* ---------- Level check (mini game) ---------- */
+/* The game card sits on a little deck of flashcards */
+#level-check { overflow-x: clip; }
+.quiz { position: relative; max-width: 760px; margin: 0 auto; }
+.quiz::before,
+.quiz::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-r);
+}
+.quiz::before { background: var(--sun); transform: rotate(-3deg) translate(-10px, 8px); }
+.quiz::after { border: 3px solid var(--white); transform: rotate(2.2deg) translate(12px, 6px); }
+.quiz-card {
+  position: relative;
+  z-index: 1;
+  min-height: 560px;
+  padding: clamp(28px, 5vw, 52px);
+  background: var(--white);
+  color: var(--navy);
+  border-radius: var(--card-r);
+  box-shadow: var(--lift);
+}
+.quiz-screen { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.quiz-screen[hidden] { display: none; }
+
+.quiz-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.quiz-title { font-size: clamp(56px, 8vw, 84px); line-height: 1; margin-bottom: 14px; }
+.quiz-intro { font-size: 18px; color: var(--muted); max-width: 30em; margin-bottom: 20px; }
+.quiz-rules { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; padding-right: 150px; }
+.quiz-rules li {
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+}
+.quiz-ch { position: absolute; right: -8px; bottom: -14px; width: 150px; height: auto; }
+.quiz-ch-result { --line: var(--sun); }
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.quiz-score strong {
+  display: inline-block;
+  min-width: 1.6em;
+  margin-left: 4px;
+  padding: 2px 8px;
+  text-align: center;
+  color: var(--navy);
+  background: var(--sun);
+  border-radius: 999px;
+}
+.quiz-score strong.is-bump { animation: quiz-bump .45s cubic-bezier(.3, 1.6, .5, 1); }
+
+/* one segment per question: sun = right, faded = wrong, navy = current */
+.quiz-steps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; width: 100%; margin-bottom: 28px; }
+.quiz-steps span { height: 8px; border-radius: 99px; background: var(--soft); transition: background-color .3s; }
+.quiz-steps .is-current { background: var(--navy); }
+.quiz-steps .is-right { background: var(--sun); box-shadow: inset 0 0 0 1.5px var(--navy); }
+.quiz-steps .is-wrong { background: var(--line); }
+.quiz-steps-final { max-width: 320px; margin: 4px 0 20px; }
+
+.quiz-body { width: 100%; }
+.quiz-body.is-entering { animation: quiz-in .4s cubic-bezier(.2, .8, .3, 1); }
+.quiz-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--soft);
+  border-radius: 6px;
+}
+.quiz-q {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  outline: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.quiz-q .blank {
+  height: .9em;
+  vertical-align: baseline;
+  display: inline-block;
+  min-width: 3.2em;
+  border-bottom: 3px solid var(--sun);
+  line-height: 1;
+}
+
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.quiz-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--navy);
+  background: var(--white);
+  border: var(--stroke) solid var(--navy);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color .2s, translate .2s, opacity .2s;
+}
+.quiz-opt-key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.quiz-opt:disabled { cursor: default; }
+.quiz-opt.is-right { background: var(--sun); }
+.quiz-opt.is-right .quiz-opt-key { background: var(--navy); color: var(--sun); border-color: var(--navy); }
+.quiz-opt.is-wrong { opacity: .55; }
+.quiz-opt.is-wrong span:last-child { text-decoration: line-through; text-decoration-thickness: 2px; }
+.quiz-opt.is-dim { opacity: .4; }
+@media (hover: hover) {
+  .quiz-opt:not(:disabled):hover { background: var(--soft); translate: 0 -2px; }
+}
+
+.quiz-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 92px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--line);
+}
+.quiz-feedback-text { font-size: 16px; color: var(--muted); max-width: 34em; }
+.quiz-feedback-text strong { color: var(--navy); }
+.quiz-feedback-text:empty { display: none; }
+#quiz-next { flex: none; }
+
+.quiz-level-en { font-size: 18px; font-weight: 700; margin: -4px 0 14px; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-right: 130px; }
+
+@keyframes quiz-in {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes quiz-bump {
+  50% { transform: scale(1.35); }
+}
+
+@media (max-width: 620px) {
+  .quiz-card { min-height: 640px; }
+  .quiz::before { transform: rotate(-2deg) translate(-4px, 8px); }
+  .quiz::after { transform: rotate(1.5deg) translate(4px, 6px); }
+  .quiz-options { grid-template-columns: 1fr; }
+  .quiz-rules, .quiz-actions { padding-right: 0; }
+  .quiz-actions .btn { width: 100%; }
+  .quiz-ch { position: static; width: 110px; margin: 24px 0 -8px auto; }
+  .quiz-feedback { flex-direction: column; align-items: stretch; }
+  .quiz-steps { gap: 4px; }
+}
+
 /* ---------- Card hover: a gentle lift ----------
    Uses the individual translate/rotate properties so each card keeps its own tilt. */
 .bcard, .mcard, .format, .plan {

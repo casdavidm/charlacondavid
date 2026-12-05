@@ -201,6 +201,7 @@ form.addEventListener('submit', async e => {
     Barrio_Toronto: state.format === 'in-person' ? (neighborhood || 'Por acordar') : 'N/A (Virtual)',
     Nivel_Espanol: level,
     Paquete_de_Interes: pkg,
+    Resultado_Mini_Juego: quiz.played ? `${quiz.score}/${QUIZ.length} (${quizLevel().es})` : 'No lo hizo',
     Mensaje: `El estudiante ${name} ha agendado una llamada introductoria gratuita de 15 minutos.`
   };
 
@@ -232,6 +233,169 @@ form.addEventListener('submit', async e => {
 const modal = $('#success-modal');
 $('#modal-close').addEventListener('click', () => modal.close());
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+/* ---------- Level check (mini game) ----------
+   The first option of each question is the right one; options are shuffled on screen.
+   Use ___ in a question to draw a blank. */
+const QUIZ = [
+  { tag: 'Basics', q: 'How do you say “I’m hungry”?',
+    options: ['Tengo hambre', 'Estoy hambre', 'Soy hambre', 'Hago hambre'], optionsEs: true,
+    tip: 'In Spanish you “have” hunger: tener hambre, tener sed, tener 30 años.' },
+  { tag: 'Ser or estar', q: 'Hoy ___ muy cansado.', es: true,
+    options: ['estoy', 'soy', 'tengo', 'hay'], optionsEs: true,
+    tip: 'Estar is for how you are right now: estoy cansado, estoy feliz.' },
+  { tag: 'Gender', q: '___ problema es fácil.', es: true,
+    options: ['El', 'La', 'Los', 'Una'], optionsEs: true,
+    tip: 'Problema ends in -a but it’s masculine, like el mapa, el idioma and el día.' },
+  { tag: 'Past tense', q: 'Ayer ___ a la playa con mis amigos.', es: true,
+    options: ['fui', 'iba', 'voy', 'iré'], optionsEs: true,
+    tip: 'A one-time, finished event (ayer) takes the preterite: fui, comí, hablé.' },
+  { tag: 'Past tense', q: 'Cuando era niño, ___ al fútbol todos los días.', es: true,
+    options: ['jugaba', 'jugué', 'juego', 'jugaré'], optionsEs: true,
+    tip: 'Habits in the past take the imperfect: jugaba, vivía, iba.' },
+  { tag: 'Subjunctive', q: 'Espero que ___ un buen viaje.', es: true,
+    options: ['tengas', 'tienes', 'tener', 'tendrás'], optionsEs: true,
+    tip: 'A wish with “espero que” calls for the subjunctive: que tengas, que vengas, que estés bien.' },
+  { tag: 'Real-life Spanish', q: 'A friend laughs: “¡Te estoy tomando el pelo!” What do they mean?',
+    options: ['I’m pulling your leg', 'I’m cutting your hair', 'I’m taking your photo', 'I’m ignoring you'],
+    tip: 'Tomar el pelo (literally “to take the hair”) means to tease someone.' },
+  { tag: 'Advanced', q: 'Si ___ más tiempo, viajaría por Latinoamérica.', es: true,
+    options: ['tuviera', 'tengo', 'tendría', 'tenga'], optionsEs: true,
+    tip: 'Hypotheticals pair the imperfect subjunctive with the conditional: si tuviera…, viajaría…' }
+];
+
+const QUIZ_LEVELS = [
+  { min: 0, es: 'Principiante', en: 'Beginner', select: 'Complete Beginner',
+    msg: 'You’re at the fun part: everything you learn now, you’ll use right away. We’ll get you ordering coffee and making small talk fast.' },
+  { min: 4, es: 'Intermedio', en: 'Intermediate', select: 'Intermediate',
+    msg: 'You know more than you think. Time to stop translating in your head and start actually talking.' },
+  { min: 7, es: 'Avanzado', en: 'Advanced', select: 'Advanced / Conversational',
+    msg: '¡Qué nivel! Let’s polish the details: slang, natural rhythm and sounding like yourself in Spanish.' }
+];
+
+const RIGHT_WORDS = ['¡Eso es!', '¡Muy bien!', '¡Perfecto!', '¡Exacto!'];
+const WRONG_WORDS = ['Casi…', '¡Ups!', 'No pasa nada.'];
+
+const quiz = { i: 0, score: 0, results: [], played: false };
+const pick = list => list[Math.floor(Math.random() * list.length)];
+const shuffle = list => {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+const escapeHtml = str => str.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function quizScreen(name) {
+  $$('#quiz .quiz-screen').forEach(el => { el.hidden = el.dataset.screen !== name; });
+}
+
+function renderSteps(container, current) {
+  container.innerHTML = QUIZ.map((_, n) => {
+    const r = quiz.results[n];
+    const cls = r === true ? 'is-right' : r === false ? 'is-wrong' : n === current ? 'is-current' : '';
+    return `<span class="${cls}"></span>`;
+  }).join('');
+}
+
+function renderQuestion() {
+  const item = QUIZ[quiz.i];
+  $('#quiz-count').textContent = `Question ${quiz.i + 1} of ${QUIZ.length}`;
+  $('#quiz-score').textContent = quiz.score;
+  renderSteps($('#quiz-steps'), quiz.i);
+  $('#quiz-tag').textContent = item.tag;
+
+  const qEl = $('#quiz-q');
+  qEl.innerHTML = escapeHtml(item.q).replace('___', '<span class="blank"><span class="sr-only">blank</span></span>');
+  if (item.es) qEl.setAttribute('lang', 'es'); else qEl.removeAttribute('lang');
+
+  const keys = ['A', 'B', 'C', 'D'];
+  $('#quiz-options').innerHTML = shuffle(item.options.map((text, n) => ({ text, right: n === 0 })))
+    .map((o, n) => `<button type="button" class="quiz-opt" data-right="${o.right}"${item.optionsEs ? ' lang="es"' : ''}>
+        <span class="quiz-opt-key" aria-hidden="true">${keys[n]}</span><span>${escapeHtml(o.text)}</span>
+      </button>`).join('');
+
+  $('#quiz-verdict').textContent = '';
+  $('#quiz-tip').textContent = '';
+  $('#quiz-next').hidden = true;
+
+  const body = $('#quiz-body');
+  body.classList.remove('is-entering');
+  void body.offsetWidth; // restart the slide-in
+  body.classList.add('is-entering');
+}
+
+function answer(btn) {
+  const right = btn.dataset.right === 'true';
+  quiz.results[quiz.i] = right;
+  $$('#quiz-options .quiz-opt').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.right === 'true') b.classList.add('is-right');
+    else if (b === btn) b.classList.add('is-wrong');
+    else b.classList.add('is-dim');
+  });
+
+  if (right) {
+    quiz.score++;
+    const scoreEl = $('#quiz-score');
+    scoreEl.textContent = quiz.score;
+    scoreEl.classList.remove('is-bump');
+    void scoreEl.offsetWidth;
+    scoreEl.classList.add('is-bump');
+  }
+  renderSteps($('#quiz-steps'), -1);
+
+  $('#quiz-verdict').textContent = pick(right ? RIGHT_WORDS : WRONG_WORDS);
+  $('#quiz-tip').textContent = QUIZ[quiz.i].tip;
+  const next = $('#quiz-next');
+  next.textContent = quiz.i === QUIZ.length - 1 ? 'See my result →' : 'Next question →';
+  next.hidden = false;
+  next.focus({ preventScroll: true });
+}
+
+function quizLevel() {
+  return [...QUIZ_LEVELS].reverse().find(l => quiz.score >= l.min);
+}
+
+function showResult() {
+  const level = quizLevel();
+  quiz.played = true;
+  $('#quiz-final').textContent = quiz.score;
+  $('#quiz-level').textContent = level.es;
+  $('#quiz-level-en').textContent = `${level.en} level`;
+  $('#quiz-msg').textContent = level.msg;
+  renderSteps($('#quiz-steps-final'), -1);
+  quizScreen('result');
+  $('#quiz-level').focus({ preventScroll: true });
+}
+
+function startQuiz() {
+  quiz.i = 0;
+  quiz.score = 0;
+  quiz.results = [];
+  quizScreen('play');
+  renderQuestion();
+  $('#quiz-q').focus({ preventScroll: true });
+}
+
+$('#quiz-start').addEventListener('click', startQuiz);
+$('#quiz-retry').addEventListener('click', startQuiz);
+$('#quiz-options').addEventListener('click', e => {
+  const btn = e.target.closest('.quiz-opt');
+  if (btn && !btn.disabled) answer(btn);
+});
+$('#quiz-next').addEventListener('click', () => {
+  if (quiz.i === QUIZ.length - 1) return showResult();
+  quiz.i++;
+  renderQuestion();
+  $('#quiz-q').focus({ preventScroll: true });
+});
+// Booking from the result pre-selects the level in the form
+$('#quiz-book').addEventListener('click', () => {
+  $('#input-level').value = quizLevel().select;
+});
 
 /* ---------- Init ---------- */
 $('#year').textContent = new Date().getFullYear();

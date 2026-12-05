@@ -370,6 +370,73 @@
       </div>
     </section>
 
+    <!-- ============ LEVEL CHECK (mini game) ============ -->
+    <section class="section section-blue" id="level-check">
+      <div class="container">
+        <div class="deco" aria-hidden="true">
+          <svg class="ch dd" viewBox="0 0 80 120" style="top:-20px;left:3%;width:56px;transform:rotate(-12deg)"><use href="#dd-question"/></svg>
+          <svg class="ch dd" viewBox="0 0 100 100" style="top:10px;right:7%;width:44px"><use href="#dd-sparkle"/></svg>
+          <svg class="ch dd" viewBox="0 0 120 60" style="bottom:-40px;left:6%;width:100px"><use href="#dd-squiggle"/></svg>
+        </div>
+        <div class="section-head center">
+          <h2>How’s your Spanish? Find out in 60 seconds</h2>
+          <p>Eight quick questions, from first words to real-life slang. No sign-up, just play.</p>
+        </div>
+
+        <div class="quiz">
+          <div class="quiz-card" id="quiz">
+
+            <!-- Start -->
+            <div class="quiz-screen" data-screen="start">
+              <p class="quiz-kicker">Mini game</p>
+              <h3 class="quiz-title script-title" lang="es">Mide tu español</h3>
+              <p class="quiz-intro">Answer eight questions that get harder as you go. You’ll get a quick tip after each one and your level at the end.</p>
+              <ul class="quiz-rules">
+                <li>8 questions</li>
+                <li>Beginner to advanced</li>
+                <li>A tip after every answer</li>
+              </ul>
+              <button type="button" class="btn btn-sun btn-lg" id="quiz-start">Start the challenge</button>
+              <svg class="ch quiz-ch" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-bubble"/></svg>
+            </div>
+
+            <!-- Play -->
+            <div class="quiz-screen" data-screen="play" hidden>
+              <div class="quiz-top">
+                <span id="quiz-count">Question 1 of 8</span>
+                <span class="quiz-score">Score <strong id="quiz-score">0</strong></span>
+              </div>
+              <div class="quiz-steps" id="quiz-steps" aria-hidden="true"></div>
+              <div class="quiz-body" id="quiz-body">
+                <p class="quiz-tag" id="quiz-tag"></p>
+                <h3 class="quiz-q" id="quiz-q" tabindex="-1"></h3>
+                <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-q"></div>
+              </div>
+              <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">
+                <p class="quiz-feedback-text"><strong id="quiz-verdict"></strong> <span id="quiz-tip"></span></p>
+                <button type="button" class="btn btn-ink" id="quiz-next" hidden>Next question →</button>
+              </div>
+            </div>
+
+            <!-- Result -->
+            <div class="quiz-screen" data-screen="result" hidden>
+              <p class="quiz-kicker">Your result: <span id="quiz-final">0</span> of 8</p>
+              <h3 class="quiz-title script-title" id="quiz-level" lang="es" tabindex="-1"></h3>
+              <p class="quiz-level-en" id="quiz-level-en"></p>
+              <div class="quiz-steps quiz-steps-final" id="quiz-steps-final" aria-hidden="true"></div>
+              <p class="quiz-intro" id="quiz-msg"></p>
+              <div class="quiz-actions">
+                <a href="#booking" class="btn btn-sun btn-lg" id="quiz-book">Book a free intro at my level</a>
+                <button type="button" class="btn btn-ghost btn-lg" id="quiz-retry">Play again</button>
+              </div>
+              <svg class="ch quiz-ch quiz-ch-result" viewBox="0 0 200 200" aria-hidden="true"><use href="#ch-cloud"/></svg>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about">
       <div class="container about-grid">
