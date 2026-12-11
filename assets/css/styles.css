@@ -27,7 +27,6 @@
   --lift: 0 28px 40px -24px rgba(8, 18, 36, .5);
   --lift-hover: 0 40px 50px -26px rgba(8, 18, 36, .55);
   --stroke: 2.5px;
-  --doodle-stroke: 4.4px;
 
   --container: 1140px;
   --gutter: clamp(16px, 4vw, 32px);
@@ -85,28 +84,15 @@ a { color: inherit; }
 }
 .skip-link:focus { top: 12px; }
 
-/* ---------- Doodle characters ---------- */
+/* ---------- Mascot ----------
+   A 3D yellow speech bubble with a headset (assets/img/mascot/).
+   A soft shadow grounds it on the flat cards. */
 .ch {
-  --head: var(--navy);
-  --line: var(--navy);
   display: block;
-  fill: none;
-  /* same weight as the Sacramento script line */
-  stroke-width: var(--doodle-stroke);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  overflow: visible;
+  height: auto;
   pointer-events: none;
+  filter: drop-shadow(0 12px 12px rgba(8, 18, 36, .22));
 }
-
-/* Background doodles: small, whole drawings in the empty space around content */
-.deco { position: absolute; inset: 0; pointer-events: none; }
-.dd { position: absolute; height: auto; }
-.hero .dd,
-.section-blue .dd { --line: var(--white); --head: var(--white); }
-/* sparkles and hearts are the yellow accent on navy */
-.hero use[href="#dd-sparkle"], .hero use[href="#dd-heart"],
-.section-blue use[href="#dd-sparkle"], .section-blue use[href="#dd-heart"] { --line: var(--sun); }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -142,9 +128,8 @@ a { color: inherit; }
 .btn-white:hover { background: transparent; color: var(--white); border-color: var(--white); }
 
 /* the accent: main calls to action */
-.btn-sun { background: var(--sun); color: var(--navy); border-color: var(--navy); }
+.btn-sun { background: var(--sun); color: var(--navy); border-color: var(--sun); }
 .btn-sun:hover { background: var(--navy); color: var(--sun); border-color: var(--sun); }
-.hero .btn-sun, .section-blue .btn-sun, .plan-featured .btn-sun { border-color: var(--sun); }
 
 .btn-ink { background: var(--navy); color: var(--white); }
 .btn-ink:hover { background: var(--navy-deep); }
@@ -287,7 +272,6 @@ a { color: inherit; }
 
 .bcard-a { --r: -10deg; top: 2%; left: 26%; z-index: 3; background: var(--white); color: var(--navy); }
 .bcard-b { --r: -6deg; top: 31%; left: 2%; z-index: 2; background: var(--navy); color: var(--white); border: 3px solid var(--white); }
-.bcard-b .ch { --head: var(--white); --line: var(--sun); }
 .bcard-c { --r: 5deg; top: 62%; left: 28%; z-index: 1; background: var(--white); color: var(--navy); }
 
 @keyframes card-drop {
@@ -328,7 +312,7 @@ a { color: inherit; }
 }
 .mcard {
   position: relative;
-  padding: 32px 30px 196px;
+  padding: 32px 30px 170px;
   border-radius: var(--card-r);
   box-shadow: var(--lift);
 }
@@ -342,11 +326,12 @@ a { color: inherit; }
   position: absolute;
   right: 24px;
   bottom: 20px;
-  width: 160px;
+  width: 130px;
   height: auto;
 }
+/* wide poses (two bubbles chatting, flags): bigger than the single poses */
+.mcard .ch-wide { width: 200px; right: 20px; bottom: 26px; }
 .mcard-blue { background: var(--navy); color: var(--white); }
-.mcard-blue .ch { --head: var(--white); --line: var(--sun); }
 .mcard-white { background: var(--white); color: var(--navy); border: var(--stroke) solid var(--navy); }
 
 .mcard details { margin-top: 18px; }
@@ -438,7 +423,6 @@ a { color: inherit; }
 .format-white > p { color: var(--muted); }
 .format-outline { background: var(--navy); color: var(--white); border: 3px solid var(--white); }
 .format-outline > p { color: var(--on-blue-muted); }
-.format-outline .ch { --head: var(--white); --line: var(--sun); }
 
 /* ---------- Pricing ---------- */
 .pricing-grid {
@@ -508,9 +492,6 @@ a { color: inherit; }
   height: 100%;
   overflow: visible;
   fill: var(--sun);
-  stroke: var(--navy);
-  stroke-width: var(--doodle-stroke);
-  stroke-linejoin: round;
 }
 
 /* ---------- About ---------- */
@@ -539,14 +520,17 @@ a { color: inherit; }
   object-position: 50% 30%;
   border-radius: 6px;
 }
-.about-photo .ch-loops {
+.about-photo .ch-side {
   position: absolute;
-  z-index: 1;
-  top: -52px;
-  left: -20px;
-  width: 170px;
-  height: auto;
-  transform: rotate(-8deg);
+  z-index: 2;
+  right: -56px;
+  bottom: -30px;
+  width: 160px;
+  rotate: 4deg;
+  /* undo the photo's 4:5 crop, the mascot keeps its own shape */
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 0;
 }
 .about-copy .script-title { margin-bottom: 20px; }
 .about-copy p { color: var(--muted); font-size: 18px; margin-bottom: 18px; max-width: 34em; }
@@ -830,8 +814,6 @@ a { color: inherit; }
   top: 56px;
   width: 170px;
   height: auto;
-  --head: var(--white);
-  --line: var(--sun);
 }
 
 /* ---------- Modal ---------- */
@@ -861,8 +843,6 @@ a { color: inherit; }
   width: 110px;
   height: auto;
   transform: translateX(-50%);
-  --head: var(--white);
-  --line: var(--white);
 }
 .modal .script-title { font-size: 56px; margin-bottom: 12px; }
 .modal p { color: var(--muted); }
@@ -894,8 +874,6 @@ a { color: inherit; }
   #pricing .section-head p { white-space: nowrap; }
   .footer-tagline { white-space: nowrap; }
 }
-@media (max-width: 1280px) { .dd-wide { display: none; } }
-@media (max-width: 980px) { .deco { display: none; } }
 
 @media (max-width: 980px) {
   .hero-grid,
@@ -944,15 +922,16 @@ a { color: inherit; }
   body { font-size: 16px; }
   .brand img { height: 38px; }
   .hero-ctas .btn { width: 100%; }
-  .mcard { padding: 28px 24px 180px; }
-  .mcard .ch { width: 140px; }
+  .mcard { padding: 28px 24px 156px; }
+  .mcard .ch { width: 118px; }
+  .mcard .ch-wide { width: 178px; }
   .slots { grid-template-columns: 1fr 1fr; }
   .booking-card { padding: 22px 18px; }
   .cal-weekdays, .cal-grid { gap: 4px; }
   .cal-day { border-radius: 8px; font-size: 14px; }
   .toggle-btn { font-size: 14px; padding: 10px 8px; }
   .faq details p { padding-right: 0; }
-  .about-photo .ch-loops { width: 140px; left: -8px; }
+  .about-photo .ch-side { width: 112px; right: 4px; bottom: -26px; }
 }
 
 /* ---------- Level check (mini game) ---------- */
@@ -1000,7 +979,10 @@ a { color: inherit; }
   border-radius: 999px;
 }
 .quiz-ch { position: absolute; right: -8px; bottom: -14px; width: 150px; height: auto; }
-.quiz-ch-result { --line: var(--sun); }
+/* the chalkboard has writing on it, so it gets more room to stay legible;
+   it sits in the card's empty bottom-right corner rather than next to the button */
+.quiz-screen[data-screen="start"] { position: static; }
+.quiz-ch-board { width: 250px; right: 36px; bottom: 32px; }
 
 .quiz-top {
   display: flex;
@@ -1141,6 +1123,7 @@ a { color: inherit; }
   .quiz-rules, .quiz-actions { padding-right: 0; }
   .quiz-actions .btn { width: 100%; }
   .quiz-ch { position: static; width: 110px; margin: 24px 0 -8px auto; }
+  .quiz-ch-board { width: 190px; }
   .quiz-feedback { flex-direction: column; align-items: stretch; }
   .quiz-steps { gap: 4px; }
 }
