@@ -716,6 +716,7 @@ a { color: inherit; }
   font-size: 15px;
   font-weight: 500;
 }
+.form-error a { color: var(--sun); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .form-note { font-size: 14px; color: var(--muted); text-align: center; }
 
 .spinner {

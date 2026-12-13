@@ -163,6 +163,24 @@ function showError(msg) {
   errorBox.hidden = !msg;
 }
 
+// FormSubmit can take 10–30 s to answer. Wait long enough, then fall back to email
+// so the student always has a way to reach David.
+const SEND_TIMEOUT_MS = 45000;
+const SLOW_NOTICE_MS = 6000;
+
+function showSendFailure(name, when, formatText) {
+  const body = `Hi David,\n\nI'd like to book a free 15-minute intro call.\n\nName: ${name}\nWhen: ${when}\nFormat: ${formatText}\n`;
+  const link = document.createElement('a');
+  link.href = `mailto:${TUTOR_EMAIL}?subject=${encodeURIComponent('Intro call request: ' + name)}&body=${encodeURIComponent(body)}`;
+  link.textContent = 'email David your request';
+  errorBox.replaceChildren(
+    'The booking service didn’t answer. Try again in a moment, or ',
+    link,
+    ' and he’ll confirm by email.'
+  );
+  errorBox.hidden = false;
+}
+
 function setLoading(on) {
   submitBtn.disabled = on;
   submitBtn.classList.toggle('is-loading', on);
@@ -206,25 +224,36 @@ form.addEventListener('submit', async e => {
   };
 
   setLoading(true);
+  const when = slotText();
+  const slowTimer = setTimeout(() => {
+    $('.submit-text', submitBtn).textContent = 'Still sending, this can take a few seconds…';
+  }, SLOW_NOTICE_MS);
+  const ctrl = new AbortController();
+  const killTimer = setTimeout(() => ctrl.abort(), SEND_TIMEOUT_MS);
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(TUTOR_EMAIL)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    // FormSubmit can answer 200 with { success: "false" } when it rejects a request
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) === 'false') throw new Error(data.message || `HTTP ${res.status}`);
 
     $('#modal-name').textContent = name;
     $('#modal-email').textContent = email;
-    $('#modal-datetime').textContent = slotText();
+    $('#modal-datetime').textContent = when;
     $('#modal-format').textContent = formatText;
     $('#success-modal').showModal();
     form.reset();
     setFormat('online');
   } catch (err) {
     console.warn('Booking request failed:', err);
-    showError('Your request didn’t go through. Check your connection and try again.');
+    showSendFailure(name, when, formatText);
   } finally {
+    clearTimeout(slowTimer);
+    clearTimeout(killTimer);
     setLoading(false);
   }
 });
