@@ -442,6 +442,22 @@
                 <span class="submit-text">Request my intro call</span>
               </button>
             </form>
+
+            <!-- Netlify Forms reads this hidden copy at deploy time to register the "booking" form.
+                 The real form above is sent by main.js; field names must match the ones it posts. -->
+            <form name="booking" data-netlify="true" netlify-honeypot="bot-field" hidden>
+              <input name="bot-field" />
+              <input name="subject" />
+              <input name="Estudiante" />
+              <input name="Email_Estudiante" />
+              <input name="Fecha_y_Hora" />
+              <input name="Modalidad" />
+              <input name="Barrio_Toronto" />
+              <input name="Nivel_Espanol" />
+              <input name="Paquete_de_Interes" />
+              <input name="Resultado_Mini_Juego" />
+              <textarea name="Mensaje"></textarea>
+            </form>
           </div>
         </div>
       </div>

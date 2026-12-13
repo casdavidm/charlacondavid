@@ -163,10 +163,47 @@ function showError(msg) {
   errorBox.hidden = !msg;
 }
 
-// FormSubmit can take 10–30 s to answer. Wait long enough, then fall back to email
-// so the student always has a way to reach David.
+// Bookings go to Netlify Forms first: same site, answers in about a second, and Netlify
+// emails David. If that isn't available (form not registered yet, or the page is opened
+// locally) they go to FormSubmit, which is slower (10–30 s) but also emails David.
+const NETLIFY_FORM = 'booking';
+const NETLIFY_TIMEOUT_MS = 10000;
 const SEND_TIMEOUT_MS = 45000;
 const SLOW_NOTICE_MS = 6000;
+
+async function sendToNetlify(fields) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), NETLIFY_TIMEOUT_MS);
+  try {
+    const res = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ 'form-name': NETLIFY_FORM, ...fields }).toString(),
+      signal: ctrl.signal
+    });
+    if (!res.ok) throw new Error(`Netlify HTTP ${res.status}`);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function sendToFormSubmit(payload) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), SEND_TIMEOUT_MS);
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(TUTOR_EMAIL)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    });
+    // FormSubmit can answer 200 with { success: "false" } when it rejects a request
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || String(data.success) === 'false') throw new Error(data.message || `HTTP ${res.status}`);
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 function showSendFailure(name, when, formatText) {
   const body = `Hi David,\n\nI'd like to book a free 15-minute intro call.\n\nName: ${name}\nWhen: ${when}\nFormat: ${formatText}\n`;
@@ -208,13 +245,12 @@ form.addEventListener('submit', async e => {
     ? `In person, Toronto (${neighborhood || 'downtown café, to be agreed'})`
     : 'Online 1-on-1 (Google Meet)';
 
-  const payload = {
-    _subject: `📅 ¡Nueva reserva de Intro Call! - ${name} (${fmtDay(state.date)}, ${state.time})`,
-    _template: 'table',
-    _captcha: 'false',
+  const when = slotText();
+  const subject = `📅 ¡Nueva reserva de Intro Call! - ${name} (${fmtDay(state.date)}, ${state.time})`;
+  const fields = {
     Estudiante: name,
     Email_Estudiante: email,
-    Fecha_y_Hora: slotText(),
+    Fecha_y_Hora: when,
     Modalidad: formatText,
     Barrio_Toronto: state.format === 'in-person' ? (neighborhood || 'Por acordar') : 'N/A (Virtual)',
     Nivel_Espanol: level,
@@ -224,22 +260,16 @@ form.addEventListener('submit', async e => {
   };
 
   setLoading(true);
-  const when = slotText();
   const slowTimer = setTimeout(() => {
     $('.submit-text', submitBtn).textContent = 'Still sending, this can take a few seconds…';
   }, SLOW_NOTICE_MS);
-  const ctrl = new AbortController();
-  const killTimer = setTimeout(() => ctrl.abort(), SEND_TIMEOUT_MS);
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(TUTOR_EMAIL)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
-      signal: ctrl.signal
-    });
-    // FormSubmit can answer 200 with { success: "false" } when it rejects a request
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || String(data.success) === 'false') throw new Error(data.message || `HTTP ${res.status}`);
+    try {
+      await sendToNetlify({ subject, ...fields });
+    } catch (netlifyErr) {
+      console.info('Netlify Forms unavailable, using FormSubmit:', netlifyErr);
+      await sendToFormSubmit({ _subject: subject, _template: 'table', _captcha: 'false', ...fields });
+    }
 
     $('#modal-name').textContent = name;
     $('#modal-email').textContent = email;
@@ -253,7 +283,6 @@ form.addEventListener('submit', async e => {
     showSendFailure(name, when, formatText);
   } finally {
     clearTimeout(slowTimer);
-    clearTimeout(killTimer);
     setLoading(false);
   }
 });
